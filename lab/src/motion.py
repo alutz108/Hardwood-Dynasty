@@ -100,3 +100,45 @@ def flat(G,hip):   # these two actors' ankles were recorded with a small tilt: l
         s=nrm((head[ix(S+'ToeBase')]-head[ix(S+'Foot')])*[1,0,1]);R=Ro.from_rotvec(np.cross(UP,s)*a).as_matrix()
         for b in('Foot','ToeBase'): G[:,ix(S+b)]=G[:,ix(S+b)]@R
     return G
+# ---------- arms: quiet free arm, tighter dribble, textbook shot
+def slerpR(A,B,w):
+    q=Ro.from_matrix(np.swapaxes(A,-1,-2)@B).as_rotvec();return A@Ro.from_rotvec(q*np.asarray(w)[...,None]).as_matrix()
+def frames(a,b):
+    a=a/np.linalg.norm(a,axis=-1,keepdims=True);b=b-a*(a*b).sum(-1,keepdims=True);b=b/np.linalg.norm(b,axis=-1,keepdims=True);return np.stack([a,b,np.cross(a,b)],-1)
+def yw(y): return Ro.from_rotvec(np.asarray(y,float)[:,None]*UP).as_matrix()
+AR={}
+for S in('Left','Right'):
+    T=lambda a:head[ix(S+a)];th=S[0]+'Thumb';u=T('ForeArm')-T('Arm');f=T('Hand')-T('ForeArm');fd=nrm(T('HandFinger1')-T('Hand'))
+    AR[S]=dict(u=u,f=f,l1=np.linalg.norm(u),l2=np.linalg.norm(f),h=np.cross(u,f),fd=fd,n=PALM[S][1],HF=frame(fd,PALM[S][1]))
+def handR(S,f,n): return frames(f,n)@AR[S]['HF'].T        # world hand from finger and palm directions
+def setarm(G,S,u,f,H,w,curl=.5):
+    a=AR[S];hg=np.cross(u,f);U=frames(u,hg)@frame(a['u'],a['h']).T;Fh=frames(f,hg)@frame(a['f'],a['h']).T
+    nf=f/np.linalg.norm(f,axis=1,keepdims=True);p=np.einsum('fij,j->fi',Fh,a['n']);q=np.einsum('fij,j->fi',H,a['n']);p=p-nf*(p*nf).sum(1)[:,None];q=q-nf*(q*nf).sum(1)[:,None]
+    an=np.arctan2((np.cross(p,q)*nf).sum(1),(p*q).sum(1));F=Ro.from_rotvec(nf*(an*.55)[:,None]).as_matrix()@Fh
+    ax=np.cross(a['fd'],a['n']);C=H@Ro.from_rotvec(nrm(ax)*curl).as_matrix()
+    for b,R in((S+'Arm',U),(S+'ForeArm',F),(S+'Hand',H),(S+'FingerBase',H),(S+'HandFinger1',C),(S[0]+'Thumb',H)): G[:,ix(b)]=slerpR(G[:,ix(b)],R,w)
+def reach(G,hip,S,T,pole):       # directions that put the wrist at T
+    X=fkT(G,hip);A=X[:,ix(S+'Arm')];a=AR[S];v=T-A;d=np.linalg.norm(v,axis=1);dm=np.clip(d,1.2,(a['l1']+a['l2'])*.992);v=v/d[:,None];ca=np.clip((a['l1']**2+dm**2-a['l2']**2)/(2*a['l1']*dm),-1,1)
+    p=pole-v*(pole*v).sum(1)[:,None];p/=np.linalg.norm(p,axis=1,keepdims=True);E=v*(a['l1']*ca)[:,None]+p*(a['l1']*np.sqrt(1-ca**2))[:,None];return E,v*dm[:,None]-E
+def relax(G,hip,S,y,w,flex,swing=.55,wide=.20):
+    s=1 if S=='Left' else -1;Y=yw(y);X=fkT(G,hip);u=np.einsum('fji,fj->fi',Y,X[:,ix(S+'ForeArm')]-X[:,ix(S+'Arm')]);ph=np.clip(np.arctan2(u[:,2],np.maximum(-u[:,1],.6))*swing,-.55,.55);ph=gaussian_filter1d(ph,1.5,mode='nearest');o=np.ones_like(ph)
+    u=np.stack([o*s*wide,-np.cos(ph),np.sin(ph)],1);p=np.stack([-o*s*.30,np.sin(ph),np.cos(ph)],1);f=u*np.cos(flex)+p*np.sin(flex);n=np.stack([-o*s,-o*.15,-o*.1],1);W=lambda v:np.einsum('fij,fj->fi',Y,v);setarm(G,S,W(u),W(f),handR(S,W(f),W(n)),w*o,.75)
+def tighten(G,hip,S,y,w):       # keep the dribble close and below the ribs
+    s=1 if S=='Left' else -1;Y=yw(y);X=fkT(G,hip);loc=lambda v:np.einsum('fji,fj->fi',Y,v);W=lambda v:np.einsum('fij,fj->fi',Y,v);hp=loc(X[:,ix(S+'Hand')]-X[:,0]*[1,0,1]);x=hp[:,0]*s
+    hp[:,0]=s*np.where(x>1.6,1.6+(x-1.6)*.62,x);top=11.6;hp[:,1]=np.where(hp[:,1]>top,top+(hp[:,1]-top)*.42,hp[:,1]);pole=loc(X[:,ix(S+'ForeArm')]-X[:,ix(S+'Arm')]);pole=np.stack([np.clip(pole[:,0]*s,.2,1.1)*s,-np.ones(len(G)),-np.full(len(G),.9)],1)
+    u,f=reach(G,hip,S,W(hp)+X[:,0]*[1,0,1],W(pole));fl=loc(f);fh=fl*[.8,.35,1]+[0,0,.6];setarm(G,S,u,f,handR(S,W(fh),W(np.stack([-np.ones(len(G))*s*.12,-np.ones(len(G)),0*x],1))),w,.35)
+def level(G,y,w=.5):
+    for b,k in(('Neck1',w*.6),('Head',w)): G[:,ix(b)]=slerpR(G[:,ix(b)],yw(y),np.full(len(G),k))
+def env(n,iv,s=4):
+    e=np.zeros(n);[e.__setitem__(slice(max(0,a),min(n,b)),1) for a,b in iv];return gaussian_filter1d(e,s,mode='nearest')
+from scipy.interpolate import PchipInterpolator
+def curve(k,n): k=sorted(k);t=[a[0] for a in k];return PchipInterpolator(t,np.array([a[1] for a in k],float),axis=0)(np.clip(np.arange(n),t[0],t[-1]))
+def unit(v): return v/np.linalg.norm(v,axis=1,keepdims=True)
+def shootarms(G,hip,y,ball,rn,rf,left,guide,rel,hold,w,wl):
+    """ball: ball centre relative to the neck, in the shooter's facing frame"""
+    n=len(G);Y=yw(y);W=lambda v:np.einsum('fij,fj->fi',Y,v);X=fkT(G,hip);nk=(X[:,ix('LeftArm')]+X[:,ix('RightArm')])/2+UP*1.2;nk=gaussian_filter1d(nk,1,axis=0,mode='nearest')
+    c=curve(ball,n);N=unit(curve(rn,n));F=unit(curve(rf,n));fol=curve(hold,n);t=np.clip((np.arange(n)-rel)/5,0,1)[:,None];t=t*t*(3-2*t);hw=(c-N*(BR+.05)-F*.9)*(1-t)+fol*t
+    u,f=reach(G,hip,'Right',nk+W(hw),W(np.tile([-.35,-1.,.30],(n,1))));setarm(G,'Right',u,f,handR('Right',W(F),W(N)),w,.25)
+    ln=unit(np.tile([-1.,-.05,.12],(n,1)));lf=unit(np.tile([-.05,.92,.38],(n,1)));g=c-ln*(BR+.05)-lf*.9;gt=curve(guide,n);r=np.clip((np.arange(n)-left)/9,0,1)[:,None];r=r*r*(3-2*r);lh=g*(1-r)+gt*r
+    u,f=reach(G,hip,'Left',nk+W(lh),W(np.tile([.75,-1.,.1],(n,1))));setarm(G,'Left',u,f,handR('Left',W(lf),W(ln)),wl,.3)
+    return nk+W(c)

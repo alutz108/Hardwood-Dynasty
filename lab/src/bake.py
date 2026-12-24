@@ -39,23 +39,51 @@ def loopball(g,h,S,c,r,v):   # one or more dribbles inside a loop, unrolled thre
     H=H3.copy();return ballpath(G3,H,con)[n:2*n]
 def peaks(g,h,S,d=18):
     X=fkT(np.concatenate([g]*3),np.concatenate([h]*3));y=gaussian_filter1d(X[:,ix(S+'Hand'),1],2);p,_=find_peaks(y,distance=d,prominence=.8);n=len(g);p=[int(i) for i in p if n<=i<2*n];ev=[events(np.concatenate([g]*3),np.concatenate([h]*3),S,i) for i in p];print('  peaks',[i-n for i in p],[(a-n,b-n) for a,b in ev]);return [a-n for a,b in ev],[b-n for a,b in ev]
-def loop(name,fn,rng,lo,hi,a0,a1,still=False,S='Right',bl=10):
-    G,h=load(fn,*rng);e,a,n=loopfind(G,h,lo,hi,a0,a1);print(name,'err %.2f start %d len %d'%(e,a,n));g,hh,_,_,v=mkloop(G,h,a,n,[],still,bl);c,r=peaks(g,hh,S);B=loopball(g,hh,S,c,r,v);save(name,g,hh,np.c_[np.zeros(n),np.zeros(n),np.arange(n)/FPS*(0 if still else v)],np.zeros(n),B,loop=1,v=0 if still else round(float(v),2))
+def loop(name,fn,rng,lo,hi,a0,a1,still=False,S='Right',bl=10,flex=.8,swing=.5):
+    G,h=load(fn,*rng);e,a,n=loopfind(G,h,lo,hi,a0,a1);print(name,'err %.2f start %d len %d'%(e,a,n));g,hh,_,_,v=mkloop(G,h,a,n,[],still,bl)
+    z=np.zeros(n);g3=np.concatenate([g]*3);h3=np.concatenate([hh]*3);z3=np.zeros(3*n);level(g3,z3);tighten(g3,h3,S,z3,z3+1);relax(g3,h3,'Left',z3,z3+.88,flex,swing);g=g3[n:2*n]
+    c,r=peaks(g,hh,S);B=loopball(g,hh,S,c,r,v);save(name,g,hh,np.c_[np.zeros(n),np.zeros(n),np.arange(n)/FPS*(0 if still else v)],np.zeros(n),B,loop=1,v=0 if still else round(float(v),2))
 loop('idle','06_12',(180,560),75,105,10,250,still=True)
 loop('jog','06_03',(60,263),40,60,12,150)
 loop('run','102_05',(0,55),34,42,6,14,bl=6)
-def act(name,fn,rng,con,rel=None,face=0,sm=8,hoop=None):
-    G,h=load(fn,*rng);y=yaw(G);G,h=spin(G,h,np.full(len(G),face-y[0] if hoop is None else hoop));h=h-h[0]*[1,0,1];y=yaw(G);ry=gaussian_filter1d(y,sm,mode='nearest');t=len(y)-1
+def act(name,fn,rng,con,rel=None,face=0,sm=8,hoop=None,arms=None,ks=1,lev=.5):
+    G,h=load(fn,*rng);h[:,1]=np.where(h[:,1]>11.4,11.4+(h[:,1]-11.4)*ks,h[:,1]);y=yaw(G);G,h=spin(G,h,np.full(len(G),face-y[0] if hoop is None else -y[hoop[0]-rng[0]:hoop[1]-rng[0]].mean()));h=h-h[0]*[1,0,1];y=yaw(G);ry=gaussian_filter1d(y,sm,mode='nearest');t=len(y)-1
     root=np.c_[gaussian_filter1d(h[:,0],sm,mode='nearest'),np.zeros(len(h)),gaussian_filter1d(h[:,2],sm,mode='nearest')]
     e=np.minimum(np.arange(len(h)),np.arange(len(h))[::-1]);w=np.clip(e/(2*sm),0,1)[:,None];ho=h*[1,0,1];root=root*w+ho*(1-w);ry=ry*w[:,0]+y*(1-w[:,0])
-    B=ballpath(G,h,[(S,a-rng[0],b-rng[0]) for S,a,b in con]);last=min(con[-1][2]-rng[0],len(G)-1)
+    cn=[(S,a-rng[0],b-rng[0]) for S,a,b in con];n=len(G);level(G,ry,lev)
+    for S in('Right','Left'):
+        e=env(n,[(a-11,b+9) for q,a,b in cn if q==S]);
+        if e.max()>0: tighten(G,h,S,ry,e)
+        relax(G,h,S,ry,(1-e)*.86,.85)
+    if arms: BB=arms(G,h,ry,rng[0])
+    B=ballpath(G,h,cn)
+    if arms: k=next(a for S,a,b in cn if S=='Both');B=ballpath(G,h,[c for c in cn if c[0]!='Both' and c[1]<k]+[('Both',k,rel-rng[0])]);j=max(0,k-1);B[k:]=BB[k:];q=[c for c in cn if c[0]=='Right' and c[1]<k];B[q[-1][2]+1:k]=bounce(B[q[-1][2]],BB[k],k-q[-1][2]-1);con=[c for c in con if c[0]!='Both' and c[1]<rng[0]+k]+[('Both',k+rng[0],rel)]
+    last=min(con[-1][2]-rng[0],len(G)-1)
     Gl,hl=spin(G,h-root,-ry);M=RY(-ry);Bl=np.einsum('fij,fj->fi',M,B-root);first=con[0][1]-rng[0];Bl[:max(first,0)]=Bl[max(first,0)];
     Bl[last+1:]=Bl[last]
     save(name,Gl,hl,root,ry,Bl,loop=0,rel=(rel-rng[0]) if rel else -1)
 act('cross','102_14',(4,97),[('Right',4,13),('Right',22,32),('Left',51,75),('Left',90,97)])
+act('soft','06_12',(52,128),[('Right',56,72),('Left',98,120)])
 act('spin','102_11',(4,86),[('Right',4,22),('Left',42,62),('Left',78,86)])
-act('shot','124_05',(108,262),[('Right',108,132),('Both',160,199)],rel=199)
-act('layup','124_06',(108,262),[('Right',108,133),('Both',158,190),('Right',191,203)],rel=203)
+K=lambda o,*k:[(a-o,v) for a,v in k]
+def jumper(G,h,y,o):
+    n=len(G);t=np.arange(n)+o
+    ball=K(o,(150,(-1.0,-5.6,2.7)),(160,(-1.0,-6.1,2.8)),(172,(-1.0,-5.2,2.9)),(181,(-1.0,-1.6,2.9)),(188,(-.95,2.2,2.15)),(192,(-.95,3.05,2.0)),(199,(-.85,5.55,2.95)))
+    rn=K(o,(150,(.15,.45,.6)),(172,(.05,.62,.62)),(188,(0,.80,.55)),(192,(0,.78,.60)),(199,(0,.12,1)),(204,(0,-.93,.10)),(262,(0,-.95,0)))
+    rf=K(o,(150,(0,-.30,.95)),(172,(0,.30,.80)),(188,(0,.55,-.75)),(192,(0,.60,-.75)),(199,(0,1,.05)),(204,(.05,-.30,.95)),(262,(0,-.35,.95)))
+    hold=K(o,(199,(-.9,5.0,2.2)),(204,(-.9,5.25,2.6)),(216,(-.95,4.6,2.9)),(228,(-1.4,.5,3.2)),(244,(-2.2,-4.5,2.2)))
+    guide=K(o,(196,(.9,3.6,2.5)),(206,(1.2,3.3,2.7)),(216,(1.4,2.4,2.8)),(230,(1.9,-2.0,2.6)),(244,(2.4,-4.8,2.0)))
+    w=np.interp(t,[150,160,238,252],[0,1,1,0]);return shootarms(G,h,y,ball,rn,rf,196-o,guide,199-o,hold,w,w)
+def lay(G,h,y,o):
+    n=len(G);t=np.arange(n)+o
+    ball=K(o,(148,(-1.2,-5.4,2.6)),(160,(-.8,-5.6,2.8)),(174,(-1.0,-3.8,2.8)),(185,(-1.2,.2,2.6)),(194,(-1.15,3.2,2.6)),(203,(-.9,5.5,3.1)))
+    rn=K(o,(148,(.2,.4,.6)),(174,(0,.7,.55)),(194,(0,.85,.45)),(203,(0,.45,.9)),(210,(0,-.4,.9)),(262,(0,-.9,.2)))
+    rf=K(o,(148,(0,-.3,.95)),(174,(0,.3,.8)),(194,(0,.45,-.8)),(203,(0,.9,-.4)),(210,(0,.9,.45)),(262,(0,-.35,.95)))
+    hold=K(o,(203,(-.9,5.0,2.4)),(210,(-.9,5.1,2.7)),(220,(-1.2,2.8,2.9)),(236,(-2.2,-4.2,2.3)))
+    guide=K(o,(186,(1.4,-1.0,2.8)),(198,(1.7,-2.2,2.6)),(215,(2.2,-3.2,2.2)),(236,(2.4,-4.8,2.0)))
+    w=np.interp(t,[144,157,236,252],[0,1,1,0]);return shootarms(G,h,y,ball,rn,rf,186-o,guide,203-o,hold,w,w)
+act('shot','124_05',(108,262),[('Right',108,132),('Both',160,199)],rel=199,hoop=(186,204),arms=jumper,lev=.35)
+act('layup','124_06',(108,262),[('Right',108,133),('Both',158,203)],rel=203,arms=lay,ks=.74,lev=.35)
 blob=b'';man={'fps':FPS,'clips':{}}
 for n,c in C.items():
     q=(c['q']*32767).round().astype('<i2').tobytes();p=np.c_[c['h'],c['root'],c['b']].astype('<f4').tobytes();o=len(blob);blob+=p;o2=len(blob);blob+=q
