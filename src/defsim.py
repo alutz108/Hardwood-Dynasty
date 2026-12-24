@@ -11,7 +11,7 @@ const out=[];try{for(const [d,o,f] of LIST)out.push(run(d,o,f));}catch(e){out.pu
 S=["man","deny","pack","z23","z32","z131","box1"]
 sets=[[{"set":x},o,0] for o in ("","shoot","brick") for x in S]
 star=[[{"set":x},"star",0] for x in ("man","box1")]+[[{"dbl":"star"},"star",0],[{"dbl":"off"},"post",0],[{"dbl":"post"},"post",0]]
-pr=[[{"press":x},o,1] for o in ("","loose","handle") for x in ("off","man","d1211","d221")]
+pr=[[{"press":x},o,1] for o in ("","loose","handle") for x in ("off","man","run","face","d1211","d221","d131")]
 import json
 Z=[[{"set":"z32"},o,0] for o in ("","shoot","brick")]
 avg2=[[{'set':x},o,0] for o in ('','shoot','brick','post') for x in ('man','z23','pack')] #sims2
