@@ -8,7 +8,7 @@ async def main():
         await pg.goto("file:///home/claude/fo/index_fo.html");await pg.wait_for_timeout(600);await pg.evaluate(FAKE);ev=pg.evaluate
         await ev("()=>{UI.show='off';PROFILE={id:'p',name:'A'};TEAMDEF.forEach(realignTeam);newGame(TEAMDEF.findIndex(t=>t.name==='Duke'),'Andrew');UI.modal=null;render();conn();arcOpen(nextUserGame(),{mins:6});}");await pg.wait_for_timeout(1500)
         await ev("()=>{const A=ARC;A.gl.sc=.4;A.intro=0;A.showW=0;A.gl.hq=false;A.gl.cam=2;arcHalfSet(0)}");await ev("()=>fr(6)")
-        await ev("()=>bt(9)");print("paused",await ev("()=>ARC.paused"));await ev("()=>bt(2)");print("subs open",await ev("()=>!!document.getElementById('arcSM')"))
+        await ev("()=>bt(9)");print("paused",await ev("()=>ARC.paused"));await ev("()=>bt(13)");await ev("()=>bt(0)");print("subs open",await ev("()=>!!document.getElementById('arcSM')"))
         await pg.screenshot(path="ftv/p1.png")
         print("pick",await ev("async()=>{await bt(13);await bt(0);const a=ARC.dm.a.p.ln;await bt(13);await bt(0);return a+' '+ARC.sq.map(z=>z.a.p.ln+'>'+z.b.p.ln)}"))
         print("toggle",await ev("async()=>{await bt(3);const s=UI.subs;await bt(3);return s+'>'+UI.subs}"))
