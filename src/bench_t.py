@@ -1,0 +1,16 @@
+import asyncio,sys,re
+from playwright.async_api import async_playwright
+src=open("soak4.py").read();SETUP=re.search(r'SETUP="""(.*?)"""',src,re.S).group(1).replace("mins:4","mins:MM");BOT=re.search(r'BOT="""(.*?)"""',src,re.S).group(1)
+BOT=BOT.replace("const me=A.P[A.ctrl],b=A.ball;","const me=A.P[A.ctrl],b=A.ball;chk(A,vt,out);if(A.ft){const F=A.ft;if(F.t===0&&F.ph==='set'){if(!A.aDown){if(F.w>.4){arcA(true);out.rl=formOf(F.q).rt*1000+(Math.random()-.5)*190;}}else if(vt-A.aT>out.rl)arcA(false);}arcStep(1/60);if(!ARC||A.result)break;g3Dunk(1/60);g3Anim(1/60);A.gl.t+=1/60;A.gl.dt=1/60;if(![...A.gl.bp,...A.P.flatMap(q=>[q.rx,q.ry,q.ang,...q.hL])].every(Number.isFinite))out.nan++;continue;}",1).replace("return JSON.stringify(out)","fin(A,out);return JSON.stringify({score:out.score,nan:out.nan,result:out.result,stuck:out.stuckFree,min:Math.round(out.t/3600),bn:out.bn})")
+CHK="""()=>{window.chk=(A,vt,o)=>{const B=o.bn=o.bn||{bad:0,ftT:0,trips:0,int:0,sb:0,maxft:0};const es=A.P.map(q=>q.e);if(new Set(es).size!==10||es.some((e,i)=>e.team!==(i<5?0:1)||A.P[i].p!==e.p))B.bad++;if(es.some(e=>e.out)&&A.state==='live'&&!A.ft&&!A.fo9)B.outOn=(B.outOn||0)+1;if(A.ft){B.ftT++;B._c=(B._c||0)+1;B.maxft=Math.max(B.maxft,B._c);if(A.ft!==B._f){B._f=A.ft;B.trips++;}}else B._c=0;if(A.sbM&&A.sbM!==B._s){B._s=A.sbM;B.sb++;}const sy=document.getElementById('arcCall').textContent;if(/on purpose/.test(sy)&&sy!==B._y)B.int++;B._y=sy;};
+window.fin=(A,o)=>{const B=o.bn;delete B._f;delete B._s;delete B._y;delete B._c;B.ftT=Math.round(B.ftT/60);B.tf=A.tf;B.T=[0,1].map(s=>{const L=A.ros[s];return {pf:L.reduce((a,e)=>a+e.pf,0),fo:L.filter(e=>e.out).length,ft:L.reduce((a,e)=>a+(e.bx&&e.bx.ftm||0),0)+'/'+L.reduce((a,e)=>a+(e.bx&&e.bx.fta||0),0),pts:L.reduce((a,e)=>a+e.pts,0),L:L.map(e=>e.p.pos+Math.round(e.p.ovr)+' m'+Math.round(e.sec/A.mins*20/60)+'/'+Math.round(e.tg*40)+' p'+e.pts+' f'+e.pf+' e'+Math.round(e.en*100))};});};}"""
+async def main():
+    async with async_playwright() as p:
+        b=await p.chromium.launch(args=["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]);errs=[]
+        for a in sys.argv[1:]:
+            tm,m=a.split(":");pg=await b.new_page(viewport={"width":600,"height":300});pg.on("pageerror",lambda e:errs.append(str(e.stack)[:500]))
+            await pg.goto("file:///home/claude/fo/index_fo.html");await pg.wait_for_timeout(600);await pg.evaluate("()=>{UI.show='off'}");await pg.evaluate(SETUP.replace("MM",m),tm);await pg.evaluate("()=>adv(.1)");await pg.evaluate(CHK)
+            import json;r=json.loads(await pg.evaluate(BOT.replace("60*60*14","60*60*70")));T=r["bn"].pop("T");print(tm,m,json.dumps(r));[print("  ",t["pf"],"fouls",t["fo"],"out FT",t["ft"],"pts",t["pts"],"\n      ","\n       ".join(t["L"])) for t in T]
+            await pg.evaluate("()=>document.getElementById('arcSave').click()");await pg.wait_for_timeout(1500);print("saved",await pg.evaluate("()=>{const g=S.sched?S.sched.flat().find(g=>g&&g.box):null;return rec(T(S.user))+' '+T(S.user).roster.filter(p=>p.s.g).map(p=>p.ln+' '+p.s.min+'m '+p.s.pts+'p '+(p.s.fta||0)+'fta '+(p.s.pf||0)+'pf').join(', ')}"));await pg.close()
+        print("errs",errs);await b.close()
+asyncio.run(main())
