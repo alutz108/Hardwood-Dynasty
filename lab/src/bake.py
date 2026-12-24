@@ -69,17 +69,19 @@ act('cross','102_14',(4,97),[('Right',4,13),('Right',22,32),('Left',51,75),('Lef
 act('soft','06_12',(52,128),[('Right',56,72),('Left',98,120)])
 act('spin','102_11',(4,86),[('Right',4,22),('Left',42,62),('Left',78,86)])
 K=lambda o,*k:[(a-o,v) for a,v in k]
-def jumper(G,h,y,o):
-    n=len(G);t=np.arange(n)+o
-    up=np.interp(t,[156,166,240,258],[0,.62,.62,0])
-    for b in('LowerBack','Spine','Spine1','Neck'): G[:,ix(b)]=slerpR(G[:,ix(b)],yw(y),up)
-    # chest, chin, set above the forehead by the time the feet leave, wait there, then flick at the top
-    ball=K(o,(156,(-.8,-3.9,2.9)),(164,(-.85,-2.7,3.0)),(173,(-.95,-.9,3.0)),(180,(-1.0,1.6,2.75)),(186,(-1.0,3.45,2.15)),(192,(-1.0,3.75,1.95)),(197,(-1.0,3.95,1.95)),(204,(-.85,6.15,2.85)))
-    rn=K(o,(156,(.10,.55,.62)),(173,(.02,.68,.60)),(186,(0,.86,.50)),(197,(0,.84,.54)),(204,(0,.12,1)),(208,(0,-.93,.10)),(262,(0,-.95,0)))
-    rf=K(o,(156,(0,.35,.80)),(173,(0,.62,.10)),(180,(0,.60,-.55)),(186,(0,.45,-.88)),(197,(0,.50,-.86)),(204,(0,1,.05)),(208,(.05,-.30,.95)),(262,(0,-.35,.95)))
-    hold=K(o,(204,(-.88,5.5,2.1)),(208,(-.88,5.75,2.5)),(222,(-.90,5.3,2.8)),(233,(-1.2,1.2,3.2)),(247,(-2.2,-4.5,2.2)))
-    guide=K(o,(200,(.95,4.0,2.3)),(210,(1.15,3.7,2.5)),(221,(1.3,3.0,2.7)),(234,(1.8,-1.6,2.7)),(247,(2.4,-4.8,2.0)))
-    w=np.interp(t,[152,158,240,254],[0,1,1,0]);return shootarms(G,h,y,ball,rn,rf,200-o,guide,204-o,hold,w,w,pole=(-.22,-.75,.70))
+def mkjump(st=(-1.0,3.45,2.15),hang=(-1.0,3.95,1.95),fin=(-.85,6.15,2.85),pole=(-.22,-.75,.70),cat=(-.8,-3.9,2.9),chin=(-1.0,1.6,2.75),up=.62,lean=0,gh=1,rnset=(0,.86,.50),rfset=(0,.45,-.88)):
+    def jumper(G,h,y,o):
+        n=len(G);t=np.arange(n)+o;k=np.interp(t,[156,166,240,258],[0,up,up,0])
+        T=yw(y)@np.repeat(Ro.from_rotvec([lean,0,0]).as_matrix()[None],n,0) if lean else yw(y);kl=np.interp(t,[176,196,226,250],[0,1,1,0])
+        for b in('LowerBack','Spine','Spine1','Neck'): G[:,ix(b)]=slerpR(slerpR(G[:,ix(b)],yw(y),k),T,kl*(.8 if lean else 0))
+        md=tuple((np.array(cat)+np.array(chin))/2+np.array([0,-.2,.2]));hg=np.array(hang);sm=np.array(st);f=np.array(fin)
+        ball=K(o,(156,cat),(164,tuple(np.array(cat)*.7+np.array(chin)*.3)),(173,md),(180,chin),(186,st),(192,tuple(sm*.4+hg*.6)),(197,hang),(204,fin))
+        rn=K(o,(156,(.10,.55,.62)),(173,(.02,.68,.60)),(186,rnset),(197,rnset),(204,(0,.12,1)),(208,(0,-.93,.10)),(262,(0,-.95,0)))
+        rf=K(o,(156,(0,.35,.80)),(173,(0,.62,.10)),(180,(0,.60,-.55)),(186,rfset),(197,rfset),(204,(0,1,.05)),(208,(.05,-.30,.95)),(262,(0,-.35,.95)))
+        hold=K(o,(204,tuple(f+[-.03,-.65,-.75])),(208,tuple(f+[-.03,-.40,-.35])),(222,tuple(f+[-.05,-.85,-.05])),(233,(-1.2,1.2,3.2)),(247,(-2.2,-4.5,2.2)))
+        guide=K(o,(200,tuple(hg+[1.95,.05,.35])),(210,tuple(hg+[2.15,-.25,.55])),(221,tuple(hg+[2.3,-.95,.75])),(234,(1.8,-1.6,2.7)),(247,(2.4,-4.8,2.0)))
+        w=np.interp(t,[152,158,240,254],[0,1,1,0]);return shootarms(G,h,y,ball,rn,rf,(200 if gh else 203)-o,guide,204-o,hold,w,w,pole=pole)
+    return jumper
 def lay(G,h,y,o):
     n=len(G);t=np.arange(n)+o
     ball=K(o,(148,(-1.1,-4.6,2.7)),(160,(-.9,-4.0,2.9)),(174,(-1.0,-2.2,2.9)),(185,(-1.1,1.2,2.7)),(194,(-1.15,3.2,2.6)),(203,(-.9,5.5,3.1)))
@@ -88,8 +90,41 @@ def lay(G,h,y,o):
     hold=K(o,(203,(-.9,5.0,2.4)),(210,(-.9,5.1,2.7)),(220,(-1.2,2.8,2.9)),(236,(-2.2,-4.2,2.3)))
     guide=K(o,(186,(1.4,-1.0,2.8)),(198,(1.7,-2.2,2.6)),(215,(2.2,-3.2,2.2)),(236,(2.4,-4.8,2.0)))
     w=np.interp(t,[144,157,236,252],[0,1,1,0]);return shootarms(G,h,y,ball,rn,rf,186-o,guide,203-o,hold,w,w)
-act('shot','124_05',(108,262),[('Right',108,132),('Both',158,204)],rel=204,hoop=(188,206),arms=jumper,lev=.35)
+act('shot','124_05',(108,262),[('Right',108,132),('Both',158,204)],rel=204,hoop=(188,206),arms=mkjump(),lev=.35)
 act('layup','124_06',(108,262),[('Right',108,133),('Both',158,203)],rel=203,arms=lay,ks=.74,lev=.35)
+F=lambda nm,ks,**k: act('shot_'+nm,'124_05',(108,262),[('Right',108,132),('Both',158,204)],rel=204,hoop=(188,206),arms=mkjump(**k),ks=ks,lev=.35)
+F('rise',1.30,st=(-1.0,3.6,1.95),hang=(-1.0,4.25,1.70),fin=(-.85,6.35,2.55),lean=-.17)
+F('std',.95,st=(-1.15,2.9,2.4),hang=(-1.15,3.35,2.2),fin=(-.95,5.95,3.1),pole=(-.45,-.8,.55))
+F('quick',.62,st=(-1.0,2.5,2.55),hang=(-1.0,2.9,2.45),fin=(-.9,5.7,3.3),pole=(-.40,-.85,.5),cat=(-.8,-2.6,3.0))
+F('set',.20,st=(-.7,1.2,2.9),hang=(-.7,1.7,2.85),fin=(-.6,5.3,3.5),pole=(-.95,-.6,.25),chin=(-.7,-.1,2.9),gh=0)
+F('cat',.90,st=(-1.0,3.6,.9),hang=(-1.0,3.8,.15),fin=(-.9,5.9,3.0),pole=(-.45,.05,1),lean=-.08)
+F('side',.80,st=(-2.5,2.2,2.2),hang=(-2.4,2.9,2.0),fin=(-1.7,5.7,3.1),pole=(-1,-.35,.25),cat=(-1.8,-4.6,2.2),chin=(-2.4,0,2.4))
+# ---------- defender
+def parm(G,hip,S,y,u,f,hf,hn,w):
+    n=len(G);Y=yw(y);W=lambda v:np.einsum('fij,fj->fi',Y,unit(np.asarray(v,float) if np.ndim(v)==2 else np.tile(np.asarray(v,float),(n,1))));setarm(G,S,W(u),W(f),handR(S,W(hf),W(hn)),w*np.ones(n),.3)
+def darms(G,h,y,up=None,w=.82):
+    for S,s in(('Left',1),('Right',-1)): parm(G,h,S,y,(s*.66,-.66,.34),(s*.60,.12,.78),(s*.42,.62,.62),(0,-.35,.95),w)
+    if up is not None: parm(G,h,'Right',y,(-.24,.94,.22),(-.05,.99,.14),(0,1,.12),(0,-.12,1),up)
+def dsave(name,g,h,v,**k): n=len(g);save(name,g,h,np.zeros((n,3)),np.zeros(n),np.tile([0,11,2.],(n,1)),loop=1,v=round(float(v),2),**k)
+G,h=load('102_25',100,149);e,a,n=loopfind(G,h,24,40,1,12);print('stance err %.2f len %d'%(e,n));g,hh,_,_,v=mkloop(G,h,a,n,[],True,8);z=np.zeros(n);level(g,z,.7);gu=g.copy();darms(g,hh,z);dsave('stance',g,hh,0);darms(gu,hh,z,up=1);dsave('stanceU',gu,hh,0)
+G,h=load('102_27',18,85);e,a,n=loopfind(G,h,18,42,4,28);g,hh,_,_,v=mkloop(G,h,a,n,[],False,8);y0=yaw(g).mean();g,hh=spin(g,hh,np.full(n,-y0));z=np.zeros(n);print('slide err %.2f len %d moves x %.1f z %.1f dm/s'%(e,n,v*np.sin(-y0),v*np.cos(-y0)));level(g,z,.7);darms(g,hh,z);dsave('slide',g,hh,v)
+g_,h_=NB_['jog'];g_=g_.copy();z=np.zeros(len(g_));darms(g_,h_,z);dsave('jogD',g_,h_,C['jog']['v'])
+def cont(G,h,y,o):
+    n=len(G);t=np.arange(n)+o;up=np.interp(t,[166,180,226,246],[0,1,1,0]);k=np.interp(t,[156,166,240,258],[0,.5,.5,0])
+    for b in('LowerBack','Spine','Spine1','Neck'): G[:,ix(b)]=slerpR(G[:,ix(b)],yw(y),k)
+    darms(G,h,y,up=up,w=1);c=np.zeros((n,3))+[0,14,2];return c
+def contest():
+    G,h=load('124_05',160,256);y=yaw(G);ref=y[26:46].mean();G,h=spin(G,h,np.full(len(G),-ref));h=h-h[0]*[1,0,1];y=gaussian_filter1d(yaw(G),8,mode='nearest');cont(G,h,y,160);n=len(G);r=np.c_[gaussian_filter1d(h[:,0],8,mode='nearest'),np.zeros(n),gaussian_filter1d(h[:,2],8,mode='nearest')]
+    g,hl=spin(G,h-r,-y);save('contest',g,hl,r*0,y*0,np.tile([0,14,2.],(n,1)),loop=0,rel=-1)
+contest()
+# seated on the bench
+G=np.repeat(np.eye(3)[None,None],2,0).repeat(nb,1).copy();h=np.array([[0,5.7,0.]]*2);z=np.zeros(2);bend=lambda a:Ro.from_rotvec([a,0,0]).as_matrix()
+for b in('LowerBack','Spine','Spine1'): G[:,ix(b)]=bend(.22)
+for S,s_ in(('Left',1),('Right',-1)):
+    T=lambda a:head[ix(S+a)];u=T('Leg')-T('UpLeg');l=T('Foot')-T('Leg');G[:,ix(S+'UpLeg')]=frame([s_*.22,-.06,1],UP)@frame(u,FW).T;G[:,ix(S+'Leg')]=frame([s_*.03,-1,.02],FW)@frame(l,FW).T
+    for r_ in(0,): pass
+    parm(G,h,S,z,(s_*.25,-.80,.55),(-s_*.12,-.42,.90),(-s_*.15,-.25,.95),(0,-1,0),1)
+save('sit',G,h,np.zeros((2,3)),z,np.zeros((2,3)),loop=1,v=0)
 blob=b'';man={'fps':FPS,'clips':{}}
 for n,c in C.items():
     q=(c['q']*32767).round().astype('<i2').tobytes();p=np.c_[c['h'],c['root'],c['b']].astype('<f4').tobytes();o=len(blob);blob+=p;o2=len(blob);blob+=q
