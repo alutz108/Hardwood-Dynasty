@@ -34,6 +34,6 @@ async def main():
         await pg.screenshot(path="pad_game.png")
         await ev("()=>bt(9)");print("paused",await ev("()=>ARC.paused"));await pg.screenshot(path="pad_pause.png");await ev("()=>bt(9)");print("resumed",await ev("()=>!ARC.paused"))
         await ev("()=>{arcDunkT=1;gpBuzz(100,.5)}");print("rumble",await ev("()=>window.__v"))
-        await ev("()=>{__p.connected=false}");await ev("()=>fr(3)");print("disconnect pauses",await ev("()=>ARC.paused+' '+GP.use"));await ev("()=>{__p.connected=true;conn()}");await ev("()=>bt(1)");await ev("()=>fr(3)");print("quit screen",await ev("()=>!!document.querySelector('.arc-end')"),await ev(F));await ev("()=>bt(0)");await pg.wait_for_timeout(1200);print("saved",await ev("()=>rec(T(S.user))+' '+!ARC"))
+        await ev("()=>{__p.connected=false}");await ev("()=>fr(3)");print("disconnect pauses",await ev("()=>ARC.paused+' '+GP.use"));await ev("()=>{__p.connected=true;conn()}");await ev("()=>bt(1)");await ev("()=>fr(3)");print("circle just resumes",await ev("()=>!ARC.paused&&!ARC.result"));await ev("()=>{arcPM(true,'quit');ARC.pm.i=2;arcPMDraw()}");await ev("()=>bt(0)");await ev("()=>fr(3)");print("quit screen",await ev("()=>!!document.querySelector('.arc-end')"),await ev(F));await ev("()=>bt(0)");await pg.wait_for_timeout(1200);print("saved",await ev("()=>rec(T(S.user))+' '+!ARC"))
         print("errs",errs);await b.close()
 asyncio.run(main())
