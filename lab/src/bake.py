@@ -125,9 +125,10 @@ for S,s_ in(('Left',1),('Right',-1)):
     for r_ in(0,): pass
     parm(G,h,S,z,(s_*.25,-.80,.55),(-s_*.12,-.42,.90),(-s_*.15,-.25,.95),(0,-1,0),1)
 save('sit',G,h,np.zeros((2,3)),z,np.zeros((2,3)),loop=1,v=0)
+exec(open('moves2.py').read())
 blob=b'';man={'fps':FPS,'clips':{}}
 for n,c in C.items():
     q=(c['q']*32767).round().astype('<i2').tobytes();p=np.c_[c['h'],c['root'],c['b']].astype('<f4').tobytes();o=len(blob);blob+=p;o2=len(blob);blob+=q
     while len(blob)%4: blob+=b'\0'
-    man['clips'][n]={'n':len(c['q']),'p':o,'q':o2,**{k:c[k] for k in('loop','rel','v','ph') if k in c}}
+    man['clips'][n]={'n':len(c['q']),'p':o,'q':o2,**{k:c[k] for k in('loop','rel','v','vx','ph') if k in c}}
 open('lab/motion.bin','wb').write(blob);json.dump(man,open('lab/motion.json','w'));print(len(blob)//1024,'KB')

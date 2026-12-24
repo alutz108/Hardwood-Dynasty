@@ -44,4 +44,4 @@ import motion as Mo
 man['ar']={S:{k:np.asarray(v).round(5).tolist() for k,v in Mo.AR[S].items() if k!='HF'} for S in Mo.AR}
 mot=json.load(open('lab/motion.json'));e=lambda x:base64.b64encode(x).decode()
 js='/* Player body: MakeHuman/MPFB (CC0). Motion: data obtained from mocap.cs.cmu.edu. */\nwindow.HPA='+json.dumps({'m':man,'c':mot,'mesh':e(b),'mot':e(open('lab/motion.bin','rb').read()),'skin':e(open('lab/skin.jpg','rb').read())},separators=(',',':'))+';\n'
-open('/home/claude/fo/players.js','w').write(js);print(n,'verts',len(I0)//3,len(I1)//3,'tris; mesh KB',len(b)//1024,'file KB',len(js)//1024,'stride',man['st'])
+open('/home/claude/fo/players2.js','w').write(js);print(n,'verts',len(I0)//3,len(I1)//3,'tris; mesh KB',len(b)//1024,'file KB',len(js)//1024,'stride',man['st'])
