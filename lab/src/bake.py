@@ -28,6 +28,7 @@ def mkloop(G,h,a,n,con,still=False,bl=10):
         w=(i+1)/(pre+1);w=w*w*(3-2*w);j=n-pre+i;q=G[i];g[j]=slerp(g[j],q,w);hh[j]=hh[j]*(1-w)+h[i]*w
     return g,hh,con,pre,v[2]*FPS
 C={}
+NB_={}
 def save(name,G,h,root,ry,B,**k):
     if k.get('loop'): X=fkT(G,h);d=X[:,ix('LeftToeBase'),2]-X[:,ix('RightToeBase'),2];c=np.fft.rfft(d)[1];k['ph']=round(float((-np.angle(c)/(2*np.pi))%1),4)
     loc=[G[:,i] if par[i]<0 else np.swapaxes(G[:,par[i]],-1,-2)@G[:,i] for i in range(nb)];q=np.stack([Ro.from_matrix(l).as_quat() for l in loc],1)
@@ -42,6 +43,7 @@ def peaks(g,h,S,d=18):
 def loop(name,fn,rng,lo,hi,a0,a1,still=False,S='Right',bl=10,flex=.8,swing=.5):
     G,h=load(fn,*rng);e,a,n=loopfind(G,h,lo,hi,a0,a1);print(name,'err %.2f start %d len %d'%(e,a,n));g,hh,_,_,v=mkloop(G,h,a,n,[],still,bl)
     z=np.zeros(n);g3=np.concatenate([g]*3);h3=np.concatenate([hh]*3);z3=np.zeros(3*n);level(g3,z3);tighten(g3,h3,S,z3,z3+1);relax(g3,h3,'Left',z3,z3+.88,flex,swing);g=g3[n:2*n]
+    q3=np.concatenate([g]*3);am=0.05 if still else .16 if v<30 else .62;q_=2*np.pi*(np.arange(3*n)%n)/n;X_=fkT(q3,h3);d_=X_[:n,ix('LeftToeBase'),2]-X_[:n,ix('RightToeBase'),2];p_=np.angle(np.fft.rfft(d_)[1]);lp=-am*np.cos(q_+p_)+(.12 if am>.3 else 0);rp=am*np.cos(q_+p_)+(.12 if am>.3 else 0);fx=.35 if still else .6 if v<30 else 1.45;relax(q3,h3,'Right',z3,z3+1,fx,phi=rp,wide=.16);relax(q3,h3,'Left',z3,z3+1,fx,phi=lp,wide=.16);NB_[name]=(q3[n:2*n],hh)
     c,r=peaks(g,hh,S);B=loopball(g,hh,S,c,r,v);save(name,g,hh,np.c_[np.zeros(n),np.zeros(n),np.arange(n)/FPS*(0 if still else v)],np.zeros(n),B,loop=1,v=0 if still else round(float(v),2))
 loop('idle','06_12',(180,560),75,105,10,250,still=True)
 loop('jog','06_03',(60,263),40,60,12,150)
@@ -62,27 +64,31 @@ def act(name,fn,rng,con,rel=None,face=0,sm=8,hoop=None,arms=None,ks=1,lev=.5):
     Gl,hl=spin(G,h-root,-ry);M=RY(-ry);Bl=np.einsum('fij,fj->fi',M,B-root);first=con[0][1]-rng[0];Bl[:max(first,0)]=Bl[max(first,0)];
     Bl[last+1:]=Bl[last]
     save(name,Gl,hl,root,ry,Bl,loop=0,rel=(rel-rng[0]) if rel else -1)
+for k_ in('idle','jog','run'): g_,h_=NB_[k_];n_=len(g_);save(k_+'N',g_,h_,np.zeros((n_,3)),np.zeros(n_),np.tile([-2.,11,2.],(n_,1)),loop=1,v=C[k_]['v'])
 act('cross','102_14',(4,97),[('Right',4,13),('Right',22,32),('Left',51,75),('Left',90,97)])
 act('soft','06_12',(52,128),[('Right',56,72),('Left',98,120)])
 act('spin','102_11',(4,86),[('Right',4,22),('Left',42,62),('Left',78,86)])
 K=lambda o,*k:[(a-o,v) for a,v in k]
 def jumper(G,h,y,o):
     n=len(G);t=np.arange(n)+o
-    ball=K(o,(150,(-1.0,-5.6,2.7)),(160,(-1.0,-6.1,2.8)),(172,(-1.0,-5.2,2.9)),(181,(-1.0,-1.6,2.9)),(188,(-.95,2.2,2.15)),(192,(-.95,3.05,2.0)),(199,(-.85,5.55,2.95)))
-    rn=K(o,(150,(.15,.45,.6)),(172,(.05,.62,.62)),(188,(0,.80,.55)),(192,(0,.78,.60)),(199,(0,.12,1)),(204,(0,-.93,.10)),(262,(0,-.95,0)))
-    rf=K(o,(150,(0,-.30,.95)),(172,(0,.30,.80)),(188,(0,.55,-.75)),(192,(0,.60,-.75)),(199,(0,1,.05)),(204,(.05,-.30,.95)),(262,(0,-.35,.95)))
-    hold=K(o,(199,(-.9,5.0,2.2)),(204,(-.9,5.25,2.6)),(216,(-.95,4.6,2.9)),(228,(-1.4,.5,3.2)),(244,(-2.2,-4.5,2.2)))
-    guide=K(o,(196,(.9,3.6,2.5)),(206,(1.2,3.3,2.7)),(216,(1.4,2.4,2.8)),(230,(1.9,-2.0,2.6)),(244,(2.4,-4.8,2.0)))
-    w=np.interp(t,[150,160,238,252],[0,1,1,0]);return shootarms(G,h,y,ball,rn,rf,196-o,guide,199-o,hold,w,w)
+    up=np.interp(t,[156,166,240,258],[0,.62,.62,0])
+    for b in('LowerBack','Spine','Spine1','Neck'): G[:,ix(b)]=slerpR(G[:,ix(b)],yw(y),up)
+    # chest, chin, set above the forehead by the time the feet leave, wait there, then flick at the top
+    ball=K(o,(156,(-.8,-3.9,2.9)),(164,(-.85,-2.7,3.0)),(173,(-.95,-.9,3.0)),(180,(-1.0,1.6,2.75)),(186,(-1.0,3.45,2.15)),(192,(-1.0,3.75,1.95)),(197,(-1.0,3.95,1.95)),(204,(-.85,6.15,2.85)))
+    rn=K(o,(156,(.10,.55,.62)),(173,(.02,.68,.60)),(186,(0,.86,.50)),(197,(0,.84,.54)),(204,(0,.12,1)),(208,(0,-.93,.10)),(262,(0,-.95,0)))
+    rf=K(o,(156,(0,.35,.80)),(173,(0,.62,.10)),(180,(0,.60,-.55)),(186,(0,.45,-.88)),(197,(0,.50,-.86)),(204,(0,1,.05)),(208,(.05,-.30,.95)),(262,(0,-.35,.95)))
+    hold=K(o,(204,(-.88,5.5,2.1)),(208,(-.88,5.75,2.5)),(222,(-.90,5.3,2.8)),(233,(-1.2,1.2,3.2)),(247,(-2.2,-4.5,2.2)))
+    guide=K(o,(200,(.95,4.0,2.3)),(210,(1.15,3.7,2.5)),(221,(1.3,3.0,2.7)),(234,(1.8,-1.6,2.7)),(247,(2.4,-4.8,2.0)))
+    w=np.interp(t,[152,158,240,254],[0,1,1,0]);return shootarms(G,h,y,ball,rn,rf,200-o,guide,204-o,hold,w,w,pole=(-.22,-.75,.70))
 def lay(G,h,y,o):
     n=len(G);t=np.arange(n)+o
-    ball=K(o,(148,(-1.2,-5.4,2.6)),(160,(-.8,-5.6,2.8)),(174,(-1.0,-3.8,2.8)),(185,(-1.2,.2,2.6)),(194,(-1.15,3.2,2.6)),(203,(-.9,5.5,3.1)))
+    ball=K(o,(148,(-1.1,-4.6,2.7)),(160,(-.9,-4.0,2.9)),(174,(-1.0,-2.2,2.9)),(185,(-1.1,1.2,2.7)),(194,(-1.15,3.2,2.6)),(203,(-.9,5.5,3.1)))
     rn=K(o,(148,(.2,.4,.6)),(174,(0,.7,.55)),(194,(0,.85,.45)),(203,(0,.45,.9)),(210,(0,-.4,.9)),(262,(0,-.9,.2)))
     rf=K(o,(148,(0,-.3,.95)),(174,(0,.3,.8)),(194,(0,.45,-.8)),(203,(0,.9,-.4)),(210,(0,.9,.45)),(262,(0,-.35,.95)))
     hold=K(o,(203,(-.9,5.0,2.4)),(210,(-.9,5.1,2.7)),(220,(-1.2,2.8,2.9)),(236,(-2.2,-4.2,2.3)))
     guide=K(o,(186,(1.4,-1.0,2.8)),(198,(1.7,-2.2,2.6)),(215,(2.2,-3.2,2.2)),(236,(2.4,-4.8,2.0)))
     w=np.interp(t,[144,157,236,252],[0,1,1,0]);return shootarms(G,h,y,ball,rn,rf,186-o,guide,203-o,hold,w,w)
-act('shot','124_05',(108,262),[('Right',108,132),('Both',160,199)],rel=199,hoop=(186,204),arms=jumper,lev=.35)
+act('shot','124_05',(108,262),[('Right',108,132),('Both',158,204)],rel=204,hoop=(188,206),arms=jumper,lev=.35)
 act('layup','124_06',(108,262),[('Right',108,133),('Both',158,203)],rel=203,arms=lay,ks=.74,lev=.35)
 blob=b'';man={'fps':FPS,'clips':{}}
 for n,c in C.items():
