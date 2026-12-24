@@ -1,0 +1,1 @@
+cd /home/claude/proto && npx esbuild app.js --bundle --minify --format=iife --target=es2020 --loader:.bin=binary --loader:.jpg=dataurl --loader:.json=json --outfile=lab/app.js --log-level=warning && ls -la lab/app.js
