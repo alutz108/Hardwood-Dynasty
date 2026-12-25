@@ -1,0 +1,40 @@
+/* ============ television: our own made-up networks, each with its own scorebug and graphics. No real network names, marks or layouts ============ */
+const TVN={hw:{n:"HARDWOOD",s:"SPORTS",f:"Hardwood Sports",ac:"#f5b52e",ink:"#0a0f1c",d:"The big national game. Black and gold, along the bottom."},
+ bl:{n:"BASELINE",s:"NETWORK",f:"Baseline Network",ac:"#35c9ff",ink:"#04202e",d:"Conference nights. Dark glass and rounded corners."},
+ cs:{n:"COAST",s:"TV",f:"Coast TV",ac:"#ff7447",ink:"#260d04",d:"Holiday events and road trips. A small white box in the corner."},
+ br:{n:"THE BRACKET",s:"LIVE",f:"The Bracket",ac:"#c4f135",ink:"#101a04",d:"Tournament time. One strip across the whole screen."},
+ hm:{n:"HOMETOWN",s:"TV",f:"Hometown TV",ac:"#ffffff",ink:"#10141c",d:"The local broadcast, painted in the home team's colors."},
+ rw:{n:"REWIND",s:"TV",f:"Rewind",ac:"#ffdf3d",ink:"#101a5c",d:"Old school. A blocky box up in the corner, like the nineties."}};
+const TVPOW=["ACC","Big Ten","Big 12","SEC","Big East"];
+function tvPref(){if(!UI.tv9){const v=lsGet("hdTv");UI.tv9=TVN[v]?v:"auto";}return UI.tv9;}
+/* who has the game tonight */
+function tvAuto(g,cls){const h=T(g.h),a=T(g.a),K=gameKind(g);if(cls)return "rw";if(K.post)return "br";if(K.rv||K.rk[0]&&K.rk[1])return "hw";if(K.mte)return "cs";if(h.conf===a.conf)return TVPOW.includes(h.conf)?"bl":"hm";return g.h===S.user?"hm":"cs";}
+function tvKey(){const A=ARC,p=tvPref();if(p!=="auto")return p;if(!A)return "hw";if(!A.tv9){try{A.tv9=tvAuto(A.g,!!(A.gk&&A.gk[0]&&A.gk[0].w==="c"));}catch(e){A.tv9="hw";}}return A.tv9;}
+function tvNow(){const N=TVN[tvKey()]||TVN.hw;if(N!==TVN.hm||!ARC)return N;const h=ARC.vn&&ARC.vn.t&&!ARC.home?ARC.o:ARC.u,c="#"+h.c1,c2="#"+h.c2,d=lum(h.c1)<.32;return {...N,ac:d?(lum(h.c2)>.45?c2:"#ffffff"):c,ink:d?"#10141c":ink2(h)};}
+function tvSet(d){const K=["auto",...Object.keys(TVN)];UI.tv9=K[(K.indexOf(tvPref())+d+K.length)%K.length];lsSet("hdTv",UI.tv9);tvBuild();}
+/* how far up the scorebug reaches, so prompts and cards stay clear of it */
+const tvEm=()=>clamp(innerWidth*.0112,11,21);
+function tvUp(){const k=tvKey(),e=tvEm();return k==="cs"||k==="rw"?56:k==="br"?e*5.6+42:e*6.6+62;}
+function tvUpL(d){const k=tvKey(),e=tvEm();return k==="cs"?Math.max(d,e*13.6+44):k==="br"?Math.max(d,e*5.4+24):d;}
+/* ---- the scorebug */
+function tvBuild(){const A=ARC,el=document.getElementById("tvb");if(!A||!el)return;const k=tvKey(),N=tvNow(),ho=A.vn&&A.vn.t?(A.home?0:1):0,ord=[1-ho,ho],hc=(ho?A.o:A.u);
+ const tm=s=>{const t=s?A.o:A.u,rk=rankOf(t.id),D=lum(t.c1)<.10;return `<div class="v-t" data-s="${s}" style="--c:#${t.c1};--c2:#${t.c2};--k:${ink2(t)};--ln:${lum(t.c1)<.06?"#"+t.c2:"#"+t.c1}"><span class="v-lg">${badge(t,64)}</span><span class="v-w"><span class="v-l1">${rk?`<em class="v-rk">${rk}</em>`:""}<span class="v-ab">${esc(t.ab)}</span></span><span class="v-l2"><span class="v-rc">${rec(t)}</span><span class="v-to"></span></span></span><i class="v-ps"></i><b class="v-sc">0</b><span class="v-bn"></span></div>`;};
+ el.className="tvb tv-"+k;el.style.setProperty("--ac",N.ac);el.style.setProperty("--ink",N.ink);el.style.setProperty("--hc","#"+hc.c1);el.style.setProperty("--hk",ink2(hc));const ar=document.getElementById("arcade");if(ar)ar.dataset.tv=k;
+ el.innerHTML=`<div class="v-net"><b>${N.n}</b><i>${N.s}</i></div><div class="v-row">${tm(ord[0])}<div class="v-m"><span class="v-pe"></span><span class="v-ck"></span><span class="v-sh"></span></div>${tm(ord[1])}</div><div class="v-x"><span class="v-ev"></span><span class="v-cr"></span></div>`;
+ A.tvC={};A.tvS=A.score.slice();tvTick();}
+const tvOrd=n=>n===1?"1ST":n===2?"2ND":n===3?"OT":(n-2)+"OT";
+/* a line about the man who just did something */
+function tvStat(q){const e=q.e;if(!e)return null;const b=bx(e),L=[e.pts+" PTS"];if(b.fga)L.push(`${b.fgm||0}-${b.fga} FG`);if(b.tpa)L.push(`${b.tpm||0}-${b.tpa} 3PT`);if((b.reb||0)>=3)L.push(b.reb+" REB");if((b.ast||0)>=2)L.push(b.ast+" AST");return L.slice(0,4);}
+function tvNote(h,s,team,d){const A=ARC;if(!A)return;A.tvE={h,s,team,t:performance.now(),d:d||4600};}
+function tvScored(q,pts){const A=ARC;if(!A||!A.loop9&&!A.gl)return;const rn=A.rn&&A.rn[q.team];A.tvF={s:q.team,p:pts,t:performance.now()};setTimeout(()=>{if(ARC!==A)return;const t=q.team?A.o:A.u;if(rn>=8&&(!A.tvR||A.tvR!==q.team+":"+(rn>>2))){A.tvR=q.team+":"+(rn>>2);tvNote(t.ab,`${rn}-0 RUN`,q.team,5200);}else{const L=tvStat(q);if(L)tvNote(q.p.ln.toUpperCase(),L.join("  ·  "),q.team);}},350);}
+function tvTick(){const A=ARC,el=document.getElementById("tvb");if(!A||!el||!el.firstChild)return;const C=A.tvC||(A.tvC={}),now=performance.now(),set=(k,sel,v,root)=>{if(C[k]===v)return;C[k]=v;const e=(root||el).querySelector(sel);if(e)e.textContent=v;},cls=(k,e,c,on)=>{if(C[k]===on)return;C[k]=on;if(e)e.classList.toggle(c,on);};
+ if(C.k!==tvKey()){C.k=tvKey();if(!el.classList.contains("tv-"+C.k)){tvBuild();return;}}
+ const hid=!!(A.gl&&A.gl.rp);if(C.hid!==hid){C.hid=hid;el.style.visibility=hid?'hidden':'';}const s=Math.max(0,A.clock),ck=s<60&&s>0?s.toFixed(1):Math.floor(Math.ceil(s)/60)+":"+String(Math.ceil(s)%60).padStart(2,"0");set("ck",".v-ck",s<60&&s>0?(+ck<10?ck:ck):ck);set("pe",".v-pe",tvOrd(A.per));const sh=Math.max(0,Math.ceil(A.shot)),off=A.clock<A.shot||A.state==="tip"||!!A.ft;set("sh",".v-sh",off?"":String(sh));cls("lo",el.querySelector(".v-sh"),"low",!off&&sh<=5);cls("ho",el.querySelector(".v-sh"),"off",off);cls("cl",el.querySelector(".v-ck"),"low",A.per>=2&&A.clock<60);
+ const bn=f=>f>=arcBN()[1]?"BONUS+":f>=arcBN()[0]?"BONUS":"";[0,1].forEach(i=>{const e=el.querySelector(`.v-t[data-s="${i}"]`);if(!e)return;if(C["s"+i]!==A.score[i]){const up=C["s"+i]!==undefined&&A.score[i]>C["s"+i];C["s"+i]=A.score[i];const b=e.querySelector(".v-sc");b.textContent=A.score[i];if(up){e.classList.remove("hit");void e.offsetWidth;e.classList.add("hit");}}
+  cls("p"+i,e,"pos",A.off===i&&A.state!=="tip");set("b"+i,".v-bn",bn(A.tf[1-i]),e);const to=A.tos?clamp(A.tos[i],0,6):0;if(C["t"+i]!==to){C["t"+i]=to;C["m"+i]=Math.max(C["m"+i]||0,to);const w=e.querySelector(".v-to");w.innerHTML=Array.from({length:Math.max(C["m"+i],1)},(_,j)=>`<i class="${j<to?"on":""}"></i>`).join("");w.setAttribute("aria-label",to+" timeouts left");}});
+ /* the line under the score */
+ const E=A.tvE,on=E&&now-E.t<E.d,ft=A.ft&&A.ft.q,V=on?[E.h,E.s,E.team]:ft&&ft.e?[ft.p.ln.toUpperCase(),`${bx(ft.e).ftm||0}-${bx(ft.e).fta||0} FT TODAY`,ft.team]:null,key=V?V.join("|"):`f${A.tf[0]}-${A.tf[1]}|${A.off}|${A.off===0?arcOppD():""}`;
+ if(C.ev!==key){C.ev=key;const e=el.querySelector(".v-ev"),x=el.querySelector(".v-x");if(V){const t=V[2]?A.o:A.u;e.innerHTML=`<b style="background:#${t.c1};color:${ink2(t)}">${esc(V[0])}</b><span>${esc(V[1])}</span>`;}else e.innerHTML=`<span class="q">FOULS&nbsp; ${esc(A.u.ab)} ${A.tf[0]} &nbsp;${esc(A.o.ab)} ${A.tf[1]}</span>${A.off===0?`<span class="q">VS ${esc(String(arcOppD()).toUpperCase())}</span>`:""}`;x.classList.toggle("live",!!V);if(V){e.classList.remove("in");void e.offsetWidth;e.classList.add("in");}}
+ const R=A.cr;if(R&&C.cr!==(R.qk?-1:R.lv)){C.cr=R.qk?-1:R.lv;const c=el.querySelector(".v-cr");c.innerHTML=`<span>CROWD</span><i>${[0,1,2,3,4].map(i=>`<u class="${i<=C.cr?"on":""}"></u>`).join("")}</i>`;c.setAttribute("aria-label","Crowd: "+(R.qk?"silenced":CRL[R.lv][0]));}}
+/* the cut to and from a replay: a wipe in the network's colors */
+function tvWipe(c,g){if(!g.wp9||g.fade>1){c.globalAlpha=1;c.fillStyle=`rgba(4,6,12,${Math.min(1,g.fade)})`;c.fillRect(0,0,g.cw,g.chh);return;}if(g.fade<.06)g.wp9=0;const f=clamp(g.fade,0,1),N=tvNow(),W=g.cw,H=g.chh,u=1-f,e=u*u*(3-2*u),sl=H*.32,x=e*(W+sl*2.4);c.save();c.globalAlpha=1;const P=(a,b,col)=>{c.fillStyle=col;c.beginPath();c.moveTo(a+sl,0);c.lineTo(b+sl,0);c.lineTo(b,H);c.lineTo(a,H);c.closePath();c.fill();};P(x-sl*1.2,W+sl*2.6,N.ink);P(x-sl*1.55,x-sl*1.2,N.ac);P(x-sl*1.75,x-sl*1.62,"#ffffff");if(x<W*.5){c.fillStyle=N.ac;c.font=g3Font(900,Math.min(72,W*.07));c.textAlign="center";c.textBaseline="middle";c.fillText(N.n,W/2+sl*.35,H/2);}c.restore();}
