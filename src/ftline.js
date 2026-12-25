@@ -1,0 +1,5 @@
+/* ============ at the line: no jump. Bend, straighten up through the shot, up on the toes, hold it ============ */
+function ftLeg(q,f){if(f<0)return {bend:-f,toe:0};const id=q.p&&q.p.id||0,v=((id*13)%7)/7,s=(a,b)=>{const u=clamp((f-a)/(b-a),0,1);return u*u*(3-2*u);},bend=13+(19+v*9)*s(50,67)-(28+v*9)*s(69,93)+7*s(112,138),toe=(10+v*9)*s(80,95)*(1-s(108,134));return {bend,toe};}
+function ftBody(st,q,o,P){const {BI}=HP,r=Math.PI/180,ax=HQ.ax,M=HQ.mul,L=ftLeg(q,o.f),set=(n,b,w)=>{const i=BI[n]*4,s=P.q[i]*b[0]+P.q[i+1]*b[1]+P.q[i+2]*b[2]+P.q[i+3]*b[3]<0?-1:1;for(let j=0;j<4;j++)P.q[i+j]=P.q[i+j]*(1-w)+s*b[j]*w;},th=L.bend*.52,sh=L.bend-th,lean=2+L.bend*.16;
+ set("Hips",ax(1,0,0,lean*r),.9);for(const [S,d,fw] of[["Left",1,-1],["Right",-1,2]]){/* the shooting foot is a touch in front */set(S+"UpLeg",M(ax(0,0,1,4*r*d),ax(1,0,0,-(th+lean+fw*2.2)*r)),1);set(S+"Leg",ax(1,0,0,L.bend*r),1);set(S+"Foot",M(ax(0,1,0,8*r*d),ax(1,0,0,(-(L.bend-th-fw*2.2)+L.toe)*r)),1);set(S+"ToeBase",ax(1,0,0,-L.toe*r),1);}
+ P.h[0]*=.2;P.h[2]*=.2;dkFeet(P,st,0,true);}
