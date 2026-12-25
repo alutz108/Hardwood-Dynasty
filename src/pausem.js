@@ -33,6 +33,7 @@ function arcStretch(S){const A=ARC,ot=Math.max(0,A.per-2),pz=A.pzN||[0,0],n=Math
    else{const a=pk("m2",i=>Q[i].m2>Z[i].m2),b=pk("m3",i=>Q[i].m3>Z[i].m3),c=pk("fm",i=>Q[i].fm>Z[i].fm);if(df<=-3&&b>=0&&R()<.3){Q[b].m3--;Q[b].x3++;df+=3;}else if(df<=-2&&a>=0){Q[a].m2--;Q[a].x2++;df+=2;}else if(c>=0){Q[c].fm--;Q[c].fx++;df++;}else if(b>=0){Q[b].m3--;Q[b].m2++;df++;}else{tg[s]-=df;df=0;}}}
   /* nobody shoots 90 percent for forty minutes */
   {let m=0,x=0;Q.forEach(q=>{m+=q.m2+q.m3;x+=q.x2+q.x3;});let c=Math.round(m/.60-(m+x));while(c-->0){const i=pk("m2",()=>true);R()<.65?Q[i].x2++:Q[i].x3++;}}
+  Q.forEach(q=>{let g=0;while(q.m3>2&&q.m3/(q.m3+q.x3)>.62&&g++<12)q.x3++;while(q.m2>3&&q.m2/(q.m2+q.x2)>.76&&g++<24)q.x2++;});
   Q.forEach((q,i)=>{const e=L[i];O.e[s][i]={pts:pt(q),pf:Math.min(5,e.out?5:Math.min(4,rr(e.pf*5/arcFL()))),bx:{...S.e[s][i].bx,fgm:q.m2+q.m3,fga:q.m2+q.m3+q.x2+q.x3,tpm:q.m3,tpa:q.m3+q.x3,ftm:q.fm,fta:q.fm+q.fx,reb:q.reb,ast:q.ast,stl:q.stl,blk:q.blk}};});
   const fg=Q.reduce((a,q)=>a+q.m2+q.m3,0);let as=O.e[s].reduce((a,z)=>a+z.bx.ast,0);while(as>fg*.8){const z=O.e[s].filter((z,i)=>z.bx.ast>S.e[s][i].bx.ast);if(!z.length)break;pick(z).bx.ast--;as--;}
   O.sc[s]=O.e[s].reduce((a,z)=>a+z.pts,0);O.tov[s]=Math.round(S.tov[s]+(N-n)*(w*S.tov[s]/n+(1-w)*.17));O.pp[s]=2*Math.round(S.pp[s]*O.sc[s]/Math.max(1,S.sc[s])/2);});

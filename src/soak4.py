@@ -1,0 +1,27 @@
+import asyncio,sys
+from playwright.async_api import async_playwright
+TEAM=sys.argv[1] if len(sys.argv)>1 else "Maryland"
+SETUP="""async(tm)=>{PROFILE={id:'p',name:'A'};TEAMDEF.forEach(realignTeam);newGame(TEAMDEF.findIndex(t=>t.name===tm),'Andrew');UI.modal=null;render();UI.show='off';arcOpen(nextUserGame(),{mins:4});if(!ARC.gl){const c=document.createElement("canvas").getContext("webgl2");let m="ctx "+!!c;try{g3Init()}catch(e){m+=e.stack}throw new Error("NOGL "+m+[...document.querySelectorAll("#arcG")].length);}await new Promise(r=>setTimeout(r,600));cancelAnimationFrame(ARC.raf);window.arcLoop=()=>{};
+window.adv=(s,stop)=>{for(let i=0;i<s*60;i++){arcStep(1/60);if(!ARC||ARC.result)return 'end';g3Dunk(1/60);g3Anim(1/60);ARC.gl.t+=1/60;ARC.gl.dt=1/60;g3Cam(1/60);if(stop&&stop(ARC))break;}g3Draw(1/60);arcClkEl();return [ARC.state,ARC.score.join('-'),ARC.gl.n,ARC.gl.crowdN,!!ARC.gl].join(' ');};}"""
+
+BOT="""async(noDraw)=>{const A=ARC,out={states:{},made:0,nan:0,kinds:{},dk:0,t:0};A.gl.cam=2;let last=null,stuck=0,maxStuck=0,ps='';UI.noTo=1;const lim=60*60*14;let now=performance.now();const real=performance.now.bind(performance);let vt=real();performance.now=()=>vt;
+for(let i=0;i<lim;i++){vt+=1000/60;const me=A.P[A.ctrl],b=A.ball;
+ if(b.h===me&&A.state==='live'){const rim=rimOf(0),d=Math.hypot(rim-me.x,25-me.y);A.keys.ArrowRight=rim>me.x+2;A.keys.ArrowLeft=rim<me.x-2;A.keys.ArrowDown=me.y<23;A.keys.ArrowUp=me.y>27;A.keys.Shift=true;
+  if(!A.aDown&&(d<5||(d<24&&arcContest(me)>3.4&&Math.random()<.05)))arcA(true);else if(A.aDown&&(vt-A.aT)>(A.rt||(A.rt=360+Math.random()*170)))(A.rt=0,arcA(false));else if(!A.aDown&&Math.random()<.012)arcB();if(Math.random()<.004)arcX();if(Math.random()<.004)arcPassK('b');{const c=A.gl.t%.5<.02&&arcOopBest(me,null);if(c&&c.o.open){out.opn=(out.opn||0)+1;if(Math.random()<.5)arcPassK('l');}}if(Math.random()<.0015)arcCallOop();A.l2=Math.random()<.002?!A.l2:A.l2;if(Math.random()<.02){const a=Math.random()*6.28;arcDrib(me,Math.cos(a),Math.sin(a));if(me.mvT>0){out.mv=(out.mv||0)+1;out.mk=out.mk||{};out.mk[me.mvK]=(out.mk[me.mvK]||0)+1;}}}
+ else{['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].forEach(k=>A.keys[k]=false);if(A.aDown)arcA(false);if(A.state==='inbound'&&b.h===me&&(!A.ibs||A.ibs.t>.8&&Math.random()<.05))arcB();if(A.off===0&&b.h===me&&Math.random()<.0004)arcTimeout();if(Math.random()<.002)arcB();if(Math.random()<.003){arcCharge();}if(Math.random()<.001)arcDouble();const say=document.getElementById('arcCall').textContent;if(/breaks up the lob/.test(say)&&A._s!==say)out.brkup=(out.brkup||0)+1;if(/corral/.test(say)&&A._s!==say)out.muff=(out.muff||0)+1;if(/charge!/.test(say)&&A._s!==say){out.chg=(out.chg||0)+1;}if(/pump/.test(say)&&A._s!==say)out.pump=(out.pump||0)+1;A._s=say;}
+ if(b.pass&&b.pass.lob&&b.pass!==A._lp){A._lp=b.pass;const K='lob'+b.pass.from.team;out[K]=(out[K]||0)+1;}if(A.P.some(q=>q.ank>1.1))out.ank=(out.ank||0)+1;const sp=Math.max(...A.P.map(q=>Math.hypot(q.vx,q.vy)));out.maxv=Math.max(out.maxv||0,sp);
+ arcStep(1/60);if(!ARC||A.result)break;g3Dunk(1/60);g3Anim(1/60);A.gl.t+=1/60;A.gl.dt=1/60;out.t=i;if(A.brk>4.9&&!A._bk){A._bk=1;out.brk=(out.brk||0)+1;}if(!(A.brk>0))A._bk=0;
+ if(b.shot&&b.shot!==last){last=b.shot;if(b.shot.dty){const K=(b.shot.by.team?'c':'u')+b.shot.by.i+b.shot.dty+(b.shot.vic?'*':'');out.dty=out.dty||{};out.dty[K]=(out.dty[K]||0)+1;}out.shots=out.shots||[[0,0],[0,0]];out.shots[b.shot.by.team][0]++;if(b.shot.made)out.shots[b.shot.by.team][1]++;out.kinds[b.shot.kind+(b.shot.made?'+':'-')]=(out.kinds[b.shot.kind+(b.shot.made?'+':'-')]||0)+1;}
+ {const m=document.getElementById('arcMsg').textContent;if(m!==A._m){A._m=m;out.msg=out.msg||{};out.msg[m]=(out.msg[m]||0)+1;}if(A.ibs&&A.ibs!==A._ib){A._ib=A.ibs;const K='ib'+A.ibs.team+A.ibs.k+A.ibs.p;out.ib=out.ib||{};out.ib[K]=(out.ib[K]||0)+1;}}const st=A.state+(b.h?'h':b.pass?'p':b.shot?'s':b.free?'f':'x');out.states[st]=(out.states[st]||0)+1;if(st===ps&&(st==='livef'||st==='livex')){stuck++;maxStuck=Math.max(maxStuck,stuck);}else stuck=0;ps=st;
+ if(![...A.gl.bp,...A.P.flatMap(q=>[q.rx,q.ry,q.rz,q.ang,...q.hL,...q.hR])].every(Number.isFinite))out.nan++;}
+performance.now=real;out.tp=A.P.map(q=>q.pts);out.fouls=A.tf;out.score=A.score;out.per=A.per;out.stuckFree=maxStuck;out.result=!!A.result;
+let t0=real();if(!A.result){}for(let i=0;i<120;i++){A.gl.n=0;g3Anim(1/60);A.P.forEach((q,i)=>{const lk=g3Look2(q);g3Body(A.gl,{x:q.rx,y:q.ry,z:q.rz,ang:q.ang,...lk,kit:A.gl.K[q.team],cell:i,ph:q.rph,amp:q.am,mv:[1,0],crouch:q.cr,lean:q.ln,air:q.air,hL:q.hL,hR:q.hR});});g3Extras(A.gl);g3Hoop(A.gl,0);g3Hoop(A.gl,1);}out.cpuMs=(real()-t0)/120;return JSON.stringify(out);}"""
+async def main():
+    async with async_playwright() as p:
+        b=await p.chromium.launch(args=["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]);errs=[]
+        for tm in ("Maryland","Kentucky","Drake"):
+            pg=await b.new_page(viewport={"width":600,"height":300});pg.on("pageerror",lambda e:errs.append(str(e)))
+            await pg.goto("file:///home/claude/fo/index_fo.html");await pg.wait_for_timeout(600);await pg.evaluate(SETUP,tm);await pg.evaluate("()=>adv(.1)")
+            print(tm,await pg.evaluate(BOT));await pg.evaluate("()=>document.getElementById('arcSave').click()");await pg.wait_for_timeout(1500);print("saved",await pg.evaluate("()=>rec(T(S.user))+' '+!!document.getElementById('arcade')"));await pg.close()
+        print("errs",errs);await b.close()
+asyncio.run(main())
