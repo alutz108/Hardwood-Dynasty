@@ -23,10 +23,6 @@ else if(m>13.5){vec2 b=vU*vec2(.42,.62);b.x+=.5*mod(floor(b.y),2.)+.2*sin(floor(
 r("else if(uK==5){o=vec4(texture(uTex,vU).rgb*1.15,1);}","else if(uK==5){o=vec4(texture(uTex,vU).rgb*1.15,1);}else if(uK==6){vec4 t=texture(uTex,vU);if(max(t.r,max(t.g,t.b))<.035&&abs(t.b-t.r)<.012&&t.r<.03)discard;o=vec4(t.rgb,1);}")
 # fans' fingers were painted like their pants
 r("if(fl>1.5&&(R.y<12.||","if(fl>1.5&&(R.y<12.&&ax<4.2||");r("c=fl>2.5&&R.y<12.?T:B;","c=fl>2.5&&R.y<12.&&ax<4.2?T:B;")
-# the crowd sprites on their bigger sheet
-r("vis=step(17.5,aK.x)*step(aK.x,19.5)","vis=step(47.5,aK.x)*step(aK.x,53.5)")
-r("if(aK.x<47.5&&fract(ph*13.7)>.5)q.x=1.-q.x;vU=vec2((mod(c,8.)+q.x)/8.,(floor(c/8.)+aQ.y)/14.);","if(aK.x<71.5&&fract(ph*13.7)>.5)q.x=1.-q.x;vU=vec2((mod(c+.01,11.)-.01+q.x)/11.,(floor((c+.01)/11.)+aQ.y)/16.);")
-r("float gone=step(fract(ph*97.31),uGo)*(1.-step(.01,aK.w));","float gone=max(step(fract(ph*97.31),uGo)*(1.-step(.01,aK.w)),1.-step(9.,distance(uEye.xz,aP.xz)));")
 # draw the banners, forget the old sheet when the building changes
 r("qp(2,g.led);DQ(g.lq);","qp(2,g.led);DQ(g.lq);if(g.arT){qp(6,g.arT);DQ(g.arQ);}")
 r('''e=[m(80-u*5),6.5+u*1.4,34-u*8];c=[m(108),9.5,20];fv=.62;}''','''const Z9=A.gl.stuP,p9=Z9&&Z9.p,k9=Z9&&Z9.sd;if(p9&&(k9==="N"||k9==="E"||k9==="W")){const n9=k9==="N"?[0,1]:k9==="E"?[-1,0]:[1,0],t9=[-n9[1],n9[0]],D9=30-u*5,o9=9-u*15;e=[p9[0]+n9[0]*D9+t9[0]*o9,Math.max(6,p9[1]+1+u*1.4),p9[2]+n9[1]*D9+t9[1]*o9];c=[p9[0]+t9[0]*o9*.4,p9[1]+2.4,p9[2]+t9[1]*o9*.4];}else{e=[m(80-u*5),6.5+u*1.4,34-u*8];c=[m(108),9.5,20];}fv=.62;}''')
