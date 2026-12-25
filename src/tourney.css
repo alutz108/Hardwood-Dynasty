@@ -1,0 +1,6 @@
+/* event logo on the broadcast and in the office */
+.evl{display:flex;align-items:center;gap:10px;margin:8px 0}.evl b,.evl span{display:block}.evl span{font-size:13px;color:var(--muted)}
+.v-tb{display:none}.tv.show .v-tb,.tv.pmo .v-tb{display:none!important}
+.tv .v-tb{position:absolute;z-index:4;pointer-events:none;font-size:clamp(11px,1.12vw,21px);right:1.6vw;top:1.6vw;display:flex;align-items:center;filter:drop-shadow(0 .2em .5em rgba(0,0,0,.55));font-family:"HDJ o","Arial Narrow",sans-serif}
+.v-tb img{width:4.6em;height:4.6em;position:relative;z-index:1}.v-tb span{background:rgba(9,14,27,.90);color:#fff;padding:.38em 2.6em .42em .9em;margin-right:-2.1em;border-left:.25em solid var(--ac);line-height:1.15;text-align:right}.v-tb b{display:block;font-weight:700;font-size:1.02em;letter-spacing:.03em}.v-tb i{display:block;font-style:normal;font-weight:500;font-size:.74em;letter-spacing:.07em;color:#c6d2ea}
+.bksite{font-size:12px;color:var(--muted);margin:8px 0 2px;font-weight:600}
