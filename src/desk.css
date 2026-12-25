@@ -1,0 +1,3 @@
+/* the desk, inside a game */
+#arcade .dsk{position:absolute;inset:0;z-index:12;background:#03060f;visibility:hidden;pointer-events:none;--ssf:"HDJ o","Arial Narrow",sans-serif;--ssb:"HDJ a","Arial Narrow",sans-serif;user-select:none}#arcade .dsk.on{visibility:visible;pointer-events:auto}#arcade .dsk.roll .ssL,#arcade .dsk.roll .ssI,#arcade .dsk.roll .ssB,#arcade .dsk.roll .dbH{opacity:0;transition:opacity .15s}
+#arcade .dsk .ssV{cursor:pointer}#arcade .dbH{position:absolute;right:26px;top:26px;font:600 15px var(--ssf);letter-spacing:.4px;color:#fff;opacity:.8;text-shadow:0 1px 4px #000,0 0 10px #000;white-space:pre}#arcade .dsk.wall .dbH{opacity:0}
