@@ -116,8 +116,69 @@ const ARX={
 "Yale":{b:"fieldhouse",lo:14,up:4,el:10,eu:0,se:"w",su:"w",wl:"stone",wn:"",rf:"arch",h:50,cor:1,st:"E7",wr:"c1",lt:.9,gh:2.6,ov:0},
 "Fordham":{b:"fieldhouse",lo:8,up:6,el:0,eu:0,gh:5,ov:6,se:"w",su:"w",wl:"stone",wn:"NEW",h:40,st:"N7",wr:"c1",lt:.98},
 /* tournament buildings */
-"Madison Square Garden":{b:"round",lo:18,up:15,gh:6,ov:3,su9:1,bow:7,se:"3b2f4f",su:"3b2f4f",rf:"msg",rc:"8d7a58",h:82,lt:.44},"Barclays Center":{lo:16,up:15,r2:2.2,se:"18181a",su:"18181a",lt:.36,h:86},"Gainbridge Fieldhouse":{b:"pro",lo:17,up:15,ov:3,gh:6,se:"1f4a3a",su:"1f4a3a",wl:"brick",wn:"E",rf:"gable",h:88,lt:.6},"UD Arena":{b:"pit",lo:22,up:7,el:20,eu:0,gh:3,ov:0,r2:1.7,r1:1.3,se:"a5182c",su:"1f3f7a",rf:"deck",h:56,lt:.74},"United Center":{lo:18,up:16,se:"8f1722",su:"8f1722",lt:.52,h:92},"TD Garden":{lo:16,up:16,se:"1b1b1d",su:"c79a2c",lt:.52,h:88},"T-Mobile Center":{b:"round",lo:16,up:13,gh:8,ov:4,su9:1,bow:9,se:"1c2f5a",su:"1c2f5a",rf:"truss",h:80,lt:.52},"Bridgestone Arena":{lo:17,up:14,se:"23344d",su:"23344d",lt:.54,h:84},"Hinkle Fieldhouse":{b:"fieldhouse",lo:16,up:13,el:13,eu:7,r1:1.35,r2:1.6,gh:2.6,ov:0,se:"w",su:"w",wl:"brick",wn:"EWN",bigw:1,h:64,rf:"gable",cor:1,lt:1,jb:1},"Rupp Arena":{b:"pro",lo:18,up:17,el:18,eu:15,r1:1.25,r2:1.8,gh:6,ov:0,su9:0,se:"0033a0",su:"0033a0",h:88,lt:.6},"JMA Wireless Dome":{b:"dome",lo:24,up:14,el:16,se:"a",su:"a",rf:"tent",rc:"d9dde2",lt:.72},"Thomas & Mack Center":{b:"pit",lo:30,el:28,se:"8f1722",h:66,lt:.6},"Viejas Arena":{b:"pit",lo:27,el:25,r1:1.4,se:"a5182c",lt:.7,h:58},"Lahaina Civic Center":{b:"gym",lo:9,el:4,se:"w",wn:"NEW",h:34,lt:1.04,cor:0},"Imperial Arena":{b:"gym",lo:9,el:6,se:"2b3a55",wl:"dark",wn:"",rf:"truss",h:24,lt:.72},"Baha Mar Convention Center":{b:"gym",lo:8,el:5,se:"2b3a55",wl:"dark",wn:"",rf:"truss",h:24,lt:.7}};
+/* the pro buildings the tournament goes to. sl suite levels stacked between the decks, gn seats hanging from the roof, jb 4 two boards, jb 5 a ring in the sky, kp a wall of fans behind one basket */
+"Xfinity Mobile Arena":{lo:18,up:17,r2:2.05,gh:12,sl:2,se:"26272c",su:"26272c",h:94,lt:.5},
+"Prudential Center":{lo:17,up:14,gh:9,se:"a01c24",su:"a01c24",h:84,lt:.52,rf:"truss"},
+"Capital One Arena":{lo:17,up:16,r2:2.2,gh:11,sl:2,se:"2c2e34",su:"2c2e34",h:92,lt:.5},
+"Lenovo Center":{lo:17,up:15,r2:1.9,gh:9,se:"a51e2b",su:"a51e2b",h:86,lt:.55},
+"KeyBank Center":{lo:17,up:17,r2:2.2,gh:11,sl:2,se:"1f3157",su:"1f3157",h:92,lt:.52},
+"PPG Paints Arena":{lo:18,up:15,r2:2.05,gh:9,se:"1d1d20",su:"1d1d20",h:88,lt:.5,wn:"W"},
+"MVP Arena":{b:"bowl",lo:17,up:8,el:15,eu:6,gh:4,ov:1,r2:1.8,se:"2f5560",su:"2f5560",h:62,lt:.64},
+"Amica Mutual Pavilion":{b:"bowl",lo:24,el:22,se:"2b2b2e",lt:.58,h:62},
+"PeoplesBank Arena":{b:"bowl",lo:16,up:12,el:15,eu:10,gh:5,ov:2,r2:1.8,se:"23365e",su:"23365e",h:70,lt:.58},
+"Spectrum Center":{lo:20,up:13,r2:1.95,gh:10,sl:2,se:"1f222b",su:"1f222b",h:86,lt:.48},
+"First Horizon Coliseum":{b:"pro",lo:18,up:20,el:18,eu:17,r1:1.3,r2:1.75,gh:5,ov:0,su9:0,se:"2c4f7c",su:"2c4f7c",h:92,lt:.62,rf:"space",jb:1},
+"Bon Secours Wellness Arena":{b:"round",bow:6,lo:18,up:11,el:16,eu:9,gh:6,ov:2,su9:1,r2:1.8,se:"1f3f5c",su:"1f3f5c",rf:"truss",h:74,lt:.58},
+"Colonial Life Arena":{lo:17,up:14,se:"5f1520",su:"5f1520",lt:.56,h:86},
+"VyStar Veterans Memorial Arena":{b:"bowl",lo:18,up:11,el:16,eu:8,gh:6,ov:3,su9:1,r2:1.8,se:"23406e",su:"23406e",h:74,lt:.58},
+"Kia Center":{lo:17,up:15,r2:2.05,gh:13,sl:2,ov:5,se:"1b2540",su:"1b2540",h:94,lt:.46},
+"Benchmark International Arena":{lo:18,up:16,r2:2,gh:11,sl:2,se:"1b3b73",su:"1b3b73",h:92,lt:.5,cc:"organ"},
+"Kaseya Center":{lo:17,up:17,r2:2.1,gh:9,ov:4,se:"8e1b22",su:"2a2a2d",h:90,lt:.46},
+"State Farm Arena":{lo:18,up:14,r2:1.9,gh:13,sl:3,ov:3,se:"232326",su:"232326",h:88,lt:.46},
+"Legacy Arena":{b:"bowl",lo:18,up:12,el:17,eu:9,gh:7,ov:3,su9:1,r2:1.8,se:"232a3a",su:"232a3a",h:76,lt:.56},
+"FedExForum":{lo:17,up:14,se:"25407a",su:"25407a",lt:.52,h:84},
+"KFC Yum! Center":{lo:18,up:18,r2:2.1,se:"2b2b2e",su:"8f1722",lt:.56,h:94},
+"Smoothie King Center":{lo:16,up:13,r2:1.85,gh:8,se:"1d2d4f",su:"1d2d4f",h:78,lt:.52},
+"Rocket Arena":{lo:19,up:15,r2:2.1,gh:11,sl:2,se:"54121f",su:"54121f",h:90,lt:.48},
+"Nationwide Arena":{lo:17,up:14,r2:2.05,gh:8,se:"1b2f57",su:"1b2f57",h:84,lt:.52,wl:"brick"},
+"Little Caesars Arena":{lo:20,up:16,r1:1.35,r2:2.1,gh:7,ov:7,se:"17171a",su:"17171a",h:96,lt:.44,gn:[46,2],jb:2.5},
+"Fiserv Forum":{lo:19,up:14,r1:1.35,r2:2.35,gh:8,ov:8,se:"24272b",su:"24272b",h:90,lt:.46,rf:"timber",rc:"8a6a45",bow:5},
+"Target Center":{lo:18,up:15,r2:2,gh:9,se:"2a2e35",su:"2a2e35",h:82,lt:.5},
+"Enterprise Center":{lo:18,up:17,r2:2.05,gh:10,sl:2,se:"1c3a78",su:"1c3a78",h:92,lt:.52},
+"CHI Health Center":{lo:17,up:15,se:"24355a",su:"24355a",lt:.56,h:86},
+"Casey's Center":{lo:17,up:13,b:"pro",r2:1.9,gh:7,se:"26365c",su:"26365c",h:82,lt:.56},
+"INTRUST Bank Arena":{lo:17,up:11,b:"pro",r2:1.8,gh:7,se:"28344f",su:"28344f",h:76,lt:.56},
+"BOK Center":{b:"round",lo:17,up:14,r2:1.95,gh:8,ov:4,su9:1,bow:9,se:"4c2028",su:"4c2028",rf:"alu",rc:"8e949c",h:84,lt:.54},
+"Paycom Center":{lo:17,up:15,r2:2.05,gh:9,se:"24344f",su:"24344f",h:84,lt:.48,wn:"E"},
+"American Airlines Center":{lo:17,up:15,r2:2.05,gh:14,sl:3,se:"23342e",su:"23342e",h:94,lt:.5,rf:"arch",rc:"4a4640"},
+"Ariat Arena":{b:"round",lo:20,up:10,el:18,eu:7,r1:1.4,r2:1.8,gh:7,ov:2,su9:1,bow:8,se:"4a3426",su:"4a3426",rf:"dome",rc:"b9a98c",h:80,lt:.68},
+"Toyota Center":{lo:19,up:14,r2:1.95,gh:10,sl:2,se:"18181b",su:"18181b",h:82,lt:.46},
+"Frost Bank Center":{lo:18,up:14,r2:1.95,gh:9,se:"2a2a2e",su:"2a2a2e",h:84,lt:.5},
+"Ball Arena":{lo:18,up:16,r2:2.05,gh:12,sl:2,se:"2c3050",su:"2c3050",h:92,lt:.48},
+"Delta Center":{b:"steep",lo:19,up:20,el:15,eu:16,r1:1.7,r2:2.3,gh:5,ov:5,cor:1,se:"1d2130",su:"1d2130",rf:"space",h:98,lt:.5,jb:2},
+"ExtraMile Arena":{b:"round",lo:24,up:0,el:22,eu:0,r1:1.45,bow:8,se:"1f3f8f",rf:"truss",h:62,lt:.66},
+"Numerica Veterans Arena":{b:"bowl",lo:16,up:9,el:15,eu:7,gh:5,ov:2,su9:1,r2:1.8,se:"35506a",su:"35506a",h:66,lt:.62},
+"Moda Center":{lo:18,up:16,r2:2.05,gh:11,sl:2,se:"232326",su:"232326",h:92,lt:.48,cc:"panels"},
+"Climate Pledge Arena":{b:"round",lo:21,up:13,el:19,eu:11,r1:1.4,r2:1.95,gh:8,ov:4,su9:1,bow:7,se:"22303a",su:"22303a",rf:"pyr",rc:"5c5148",wn:"E",h:74,lt:.52,jb:4},
+"Golden 1 Center":{lo:20,up:14,r1:1.35,r2:2.1,gh:8,ov:6,se:"26222e",su:"26222e",h:84,lt:.46,wn:"E",bigw:1,jb:2.5},
+"SAP Center":{b:"round",lo:20,up:15,r2:1.9,gh:7,ov:3,su9:1,bow:5,se:"1d4a55",su:"1d4a55",rf:"space",h:84,lt:.54},
+"Chase Center":{lo:19,up:14,r2:2.05,gh:10,sl:2,se:"1f2b45",su:"1f2b45",h:90,lt:.44,jb:2.5},
+"Crypto.com Arena":{lo:17,up:15,r2:2.1,gh:16,sl:3,ov:6,se:"2b2735",su:"2b2735",h:98,lt:.34},
+"Intuit Dome":{lo:17,up:13,r1:1.4,r2:2.1,gh:11,sl:2,ov:5,kp:{W:[44,1.75]},se:"1e2431",su:"1e2431",h:104,lt:.44,rf:"space",jb:5},
+"Honda Center":{lo:18,up:14,r2:2,gh:11,sl:2,se:"33232b",su:"33232b",h:88,lt:.52,rf:"arch",rc:"6d6a66"},
+"Mortgage Matchup Center":{lo:18,up:15,r1:1.35,r2:2.15,gh:7,ov:4,se:"232327",su:"232327",h:84,lt:.48},
+"T-Mobile Arena":{lo:18,up:15,r1:1.35,r2:2.1,gh:11,sl:2,ov:6,se:"1a1a1d",su:"1a1a1d",h:92,lt:.4},
+"Desert Diamond Arena":{lo:18,up:13,r2:1.9,gh:9,se:"5b1c26",su:"5b1c26",h:82,lt:.52},
+"Madison Square Garden":{b:"round",lo:18,up:15,gh:6,ov:3,su9:1,gn:[50,1],bow:7,se:"3b2f4f",su:"3b2f4f",rf:"msg",rc:"8d7a58",h:82,lt:.44},"Barclays Center":{lo:19,up:15,r1:1.35,r2:2.25,gh:9,sl:1,se:"18181a",su:"18181a",lt:.36,h:86},"Gainbridge Fieldhouse":{b:"pro",lo:17,up:15,ov:3,gh:6,se:"1f4a3a",su:"1f4a3a",wl:"brick",wn:"E",rf:"gable",h:88,lt:.6},"UD Arena":{b:"pit",lo:22,up:7,el:20,eu:0,gh:3,ov:0,r2:1.7,r1:1.3,se:"a5182c",su:"1f3f7a",rf:"deck",h:56,lt:.74},"United Center":{lo:18,up:17,gh:16,sl:3,r2:2.1,se:"8f1722",su:"8f1722",lt:.52,h:92},"TD Garden":{lo:17,up:17,gh:12,sl:2,r2:2.1,se:"1b1b1d",su:"c79a2c",lt:.52,h:88},"T-Mobile Center":{b:"round",lo:16,up:13,gh:8,ov:4,su9:1,bow:9,se:"1c2f5a",su:"1c2f5a",rf:"truss",h:80,lt:.52},"Bridgestone Arena":{lo:17,up:14,se:"23344d",su:"23344d",lt:.54,h:84},"Hinkle Fieldhouse":{b:"fieldhouse",lo:16,up:13,el:13,eu:7,r1:1.35,r2:1.6,gh:2.6,ov:0,se:"w",su:"w",wl:"brick",wn:"EWN",bigw:1,h:64,rf:"gable",cor:1,lt:1,jb:1},"Rupp Arena":{b:"pro",lo:18,up:17,el:18,eu:15,r1:1.25,r2:1.8,gh:6,ov:0,su9:0,se:"0033a0",su:"0033a0",h:88,lt:.6},"JMA Wireless Dome":{b:"dome",lo:24,up:14,el:16,se:"a",su:"a",rf:"tent",rc:"d9dde2",lt:.72},"Thomas & Mack Center":{b:"pit",lo:30,el:28,se:"8f1722",h:66,lt:.6},"Viejas Arena":{b:"pit",lo:27,el:25,r1:1.4,se:"a5182c",lt:.7,h:58},"Lahaina Civic Center":{b:"gym",lo:9,el:4,se:"w",wn:"NEW",h:34,lt:1.04,cor:0},"Imperial Arena":{b:"gym",lo:9,el:6,se:"2b3a55",wl:"dark",wn:"",rf:"truss",h:24,lt:.72},"Baha Mar Convention Center":{b:"gym",lo:8,el:5,se:"2b3a55",wl:"dark",wn:"",rf:"truss",h:24,lt:.7}};
 const ARS={"Ford Field":["1c4f86","b9b0a0"],"Allegiant Stadium":["1b1b1d","26272b"],"Lucas Oil Stadium":["17386e","8f8a80"],"AT&T Stadium":["2a3d5c","a9adb3"],"Mercedes-Benz Stadium":["2a2a2e","9da1a7"],"Alamodome":["1f4b8f","b9bcc2"],"NRG Stadium":["18233f","a9a59b"],"State Farm Stadium":["7a1f2b","c4bcae"],"Caesars Superdome":["7c6a3c","8d8c88"],"U.S. Bank Stadium":["3a2a63","aeb4bb"]};
+/* what hangs in the rafters of the pro buildings: the years those teams won it all, in their colors. no team names or marks. [cloth, letters, years] */
+const yr9=s=>s.split(" ").map(x=>+x);
+const ARPB={"TD Garden":[["f4f4ee","007a33",yr9("1957 1959 1960 1961 1962 1963 1964 1965 1966 1968 1969 1974 1976 1981 1984 1986 2008 2024")],["1a1a1c","f5b52e",yr9("1929 1939 1941 1970 1972 2011")]],
+"Madison Square Garden":[["1d428a","f58426",yr9("1970 1973 2026")],["0038a8","f4f4f0",yr9("1928 1933 1940 1994")]],"Barclays Center":[["1a1a1c","f4f4f0",yr9("1974 1976")]],"Xfinity Mobile Arena":[["0a4fa3","f4f4f0",yr9("1967 1983")],["f0651f","14141a",yr9("1974 1975")]],"Prudential Center":[["b5121b","f4f4f0",yr9("1995 2000 2003")]],"Capital One Arena":[["0c2340","f4f4f0",[1978]],["b8122c","f4f4f0",[2018]]],
+"Lenovo Center":[["b5121b","f4f4f0",yr9("2006 2026")]],"PPG Paints Arena":[["18181b","f5b52e",yr9("1991 1992 2009 2016 2017")]],"Kaseya Center":[["1a1a1c","c8102e",yr9("2006 2012 2013")]],"Benchmark International Arena":[["0a2f6b","f4f4f0",yr9("2004 2020 2021")]],"State Farm Arena":[["c8102e","f4f4f0",[1958]]],"Rocket Arena":[["6f263d","ffb81c",[2016]]],
+"Little Caesars Arena":[["c8102e","f4f4f0",yr9("1936 1937 1943 1950 1952 1954 1955 1997 1998 2002 2008")],["1d42ba","f4f4f0",yr9("1989 1990 2004")]],"Gainbridge Fieldhouse":[["0a2350","fdbb30",yr9("1970 1972 1973")]],"United Center":[["c8102e","f4f4f0",yr9("1991 1992 1993 1996 1997 1998")],["1a1a1c","f4f4f0",yr9("1934 1938 1961 2010 2013 2015")]],"Fiserv Forum":[["00471b","eee1c6",yr9("1971 2021")]],"Enterprise Center":[["0b2f8a","fcb514",[2019]]],
+"Paycom Center":[["0a6fbf","f4f4f0",[2025]]],"American Airlines Center":[["0a5bb5","f4f4f0",[2011]],["006847","f4f4f0",[1999]]],"Toyota Center":[["c8102e","f4f4f0",yr9("1994 1995")]],"Frost Bank Center":[["1a1a1c","d5dade",yr9("1999 2003 2005 2007 2014")]],"Ball Arena":[["0e2240","fec524",[2023]],["6f263d","a9c4dc",yr9("1996 2001 2022")]],"Moda Center":[["c8102e","f4f4f0",[1977]]],
+"Climate Pledge Arena":[["00653a","ffc200",[1979]]],"Golden 1 Center":[["5a2d81","f4f4f0",[1951]]],"Chase Center":[["1d428a","ffc72c",yr9("1947 1956 1975 2015 2017 2018 2022")]],"Crypto.com Arena":[["fdb927","552583",yr9("1972 1980 1982 1985 1987 1988 2000 2001 2002 2009 2010 2020")],["18181b","d5dade",yr9("2012 2014")]],"Honda Center":[["18181b","f0651f",[2007]]],"T-Mobile Arena":[["2d3338","c8a96a",[2023]]]};
 /* rows a building this size would have */
 const arRows=c=>c<1300?5:c<2600?7:c<4000?9:c<5600?12:c<7500?15:c<9500?18:c<11500?21:c<14000?25:c<17000?29:33;
 function arPro(v){const n=v.t?v.t.name:null,X=n&&ARX[n]||ARX[v.nm]||{},ff=ARS[v.nm]&&(v.raised||/Four|Championship/.test(v.neu||"")||v.ty==="dome"&&!v.t),b=X.b||v.ty,B=ARB[b]||ARB.bowl,P={...B,...X,b};
@@ -125,6 +186,7 @@ function arPro(v){const n=v.t?v.t.name:null,X=n&&ARX[n]||ARX[v.nm]||{},ff=ARS[v.
  else if(!X.lo){const R=arRows(v.cap);if(b==="gym"){P.lo=Math.min(12,R);P.el=v.cap>2400?Math.round(R*.5):0;P.h=24+Math.min(10,R*.8);P.cor=0;}else if(b==="fieldhouse"){P.lo=Math.round(R*.65);P.up=R-P.lo;P.el=Math.round(P.lo*.7);P.eu=0;P.h=30+R;}else if(b==="bowl"||b==="pit"){P.lo=R;P.el=Math.max(4,R-3);P.h=34+R*1.1;}else if(b==="round"){P.lo=Math.round(R*.58);P.up=R-P.lo;P.el=P.lo;P.eu=P.up;P.h=44+R*.9;}else if(b==="pro"){P.lo=Math.round(R*.54);P.up=R-P.lo;P.el=P.lo;P.eu=P.up;P.h=56+R;}
   /* colors and corners vary from one unknown building to the next */const k=hstr(v.nm);if(b!=="gym"&&b!=="fieldhouse"){P.su=["c1","c1","c2","2b2b2e"][k%4];if(!v.t){P.se=P.su=["1f2a44","2b2b2e","3a2430","25405f"][k%4];}P.rf=B.rf==="truss"?["truss","truss","space","deck"][(k>>3)%4]:P.rf;}else if(v.yr>1995){P.se="c1";P.su="c1";if(P.wl==="block")P.wn=k%2?"E":"";}}
  if(X.su===undefined&&X.se)P.su=X.se;if(v.t&&ARC){/* the students are always behind the basket the visitors shoot at in the second half */const want=ARC.home?"E":"W",m={E:"W",W:"E"},n=k=>+((String(P.st||"").match(new RegExp(k+"(\\d+)"))||[])[1]||0),fl=x=>typeof x==="string"?x.replace(/[EW]/g,c=>m[c]):x;if(n(m[want])>n(want)){P.st=fl(P.st);P.cb=fl(P.cb);P.wn=fl(P.wn);if(P.sg)P.sg=P.sg.map(([a,b])=>[m[a]||a,b]);if(P.kp)P.kp=Object.fromEntries(Object.entries(P.kp).map(([k,z])=>[m[k]||k,z]));}}
+ /* tournament games are played with the house lights up */if(!v.t&&!ff&&P.b!=="gym")P.lt=Math.max(P.lt,Math.min(.74,P.lt+.20));
  P.z0=P.z0||-14;P.r2=P.r2||P.r1*1.35;P.gh=P.gh||4;P.ov=P.ov||0;return P;}
 /* one side of the building, row by row */
 function arSide(P,yb,side){const nd=side==="E"||side==="W",k=P.kp&&P.kp[side],L=[];if(k){for(let i=0;i<k[0];i++)L.push({y:yb+2.1+i*k[1],d:i*2.3,p:2.3,l:0,i,r:k[1]});return L;}const nL=nd?P.el:P.lo,nU=nd?P.eu:P.up;for(let i=0;i<nL;i++)L.push({y:yb+2.1+i*P.r1+(i>9?(i-9)*(i-9)*.012*P.r1:0),d:i*P.dp,p:P.dp,l:0,i,r:P.r1});
