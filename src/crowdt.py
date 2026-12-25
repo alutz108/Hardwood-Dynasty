@@ -1,0 +1,26 @@
+import asyncio,re,base64,json
+from playwright.async_api import async_playwright
+SETUP=re.search(r'SETUP="""(.*?)"""',open("soak4.py").read(),re.S).group(1);BOT=re.search(r'BOT="""(.*?)"""',open("soak4.py").read(),re.S).group(1)
+async def main():
+    async with async_playwright() as p:
+        b=await p.chromium.launch(args=["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader","--allow-file-access-from-files","--autoplay-policy=no-user-gesture-required"]);errs=[]
+        # 1. mood over whole games
+        for tm in ("Duke","Drake"):
+            pg=await b.new_page(viewport={"width":600,"height":300});pg.on("pageerror",lambda e:errs.append(str(e.stack)[:400]));await pg.goto("file:///home/claude/fo/index_fo.html");await pg.wait_for_timeout(500);await pg.evaluate("()=>{UI.show='off'}");await pg.evaluate(SETUP.replace("mins:4","mins:8"),tm);await pg.evaluate("()=>adv(.1)")
+            B=BOT.replace("const st=A.state+","{const C=A.cr;if(C){const O=out.C=out.C||{e:[],b:C.b,h:C.h,msg:{},fill:A.gl.fill};if((O.k=(O.k||0)+1)%30===0)O.e.push(C.e);out.log=A.crLog;const m=document.getElementById('arcCall').textContent;if(/crowd|rocking/.test(m))O.msg[m]=1;O.go=C.lvv;O.sil=C.sil;}}const st=A.state+",1).replace("return JSON.stringify(out)","const C=out.C,S1=C.e.slice().sort((a,b)=>a-b),q=p=>+S1[Math.floor(S1.length*p)].toFixed(2);return JSON.stringify({sc:A.score,home:C.h,vn:A.vn.nm,base:+C.b.toFixed(2),fill:+(C.fill||0).toFixed(2),e:[.05,.25,.5,.75,.95,.999].map(q),log:out.log,msg:C.msg,sil:C.sil,go:C.go,nan:out.nan})")
+            print(tm,await pg.evaluate(B));await pg.close()
+        # 2. pictures
+        pg=await b.new_page(viewport={"width":1120,"height":630});pg.on("pageerror",lambda e:errs.append(str(e.stack)[:400]));await pg.goto("file:///home/claude/fo/index_fo.html");await pg.wait_for_timeout(500);ev=pg.evaluate
+        await ev("""async()=>{PROFILE={id:'p',name:'A'};TEAMDEF.forEach(realignTeam);const f=n=>TEAMDEF.findIndex(t=>t.name===n);newGame(f('Duke'),'A');UI.modal=null;UI.show='off';render();window.arcLoop=()=>{};arcOpen({h:f('Kansas'),a:f('Duke'),d:40,id:5},{mins:8});await new Promise(r=>setTimeout(r,4500));const A=ARC;cancelAnimationFrame(A.raf);A.intro=0;A.showW=0;A.gl.cam=2;A.gl.hq=true;window.vt=performance.now();performance.now=()=>vt;window.zst=(n)=>{for(let i=0;i<n;i++){vt+=1000/60;A.gl.raw=16;arcStep(1/60);g3Dunk(1/60);g3Anim(1/60);A.gl.t+=1/60;A.gl.dt=1/60;g3Cam(1/60);}g3Draw(1e-4);};}""")
+        async def shot(n,js,k=60): await ev('()=>{crGet()}');await ev(js);await ev("(k)=>zst(k)",k);print(n,await ev("()=>JSON.stringify({e:+ARC.cr.e.toFixed(2),st:+ARC.cr.st.toFixed(1),wv:ARC.cr.wv,ex:+ARC.gl.ex.toFixed(2),go:+ARC.cr.lvv.toFixed(2),b:+crB().toFixed(2),ft:+arcFtPct(ARC.P[1]).toFixed(3)})"));await pg.screenshot(path=f"crv/{n}.png",timeout=120000)
+        await shot("loud","()=>{arcHalfSet(0);ARC.crossed=true;ARC.cr.e=.93;ARC.state='dead';ARC.timer=99}")
+        await shot("silent","()=>{ARC.cr.st=9;ARC.gl.exT=.1}")
+        await shot("ft","()=>{ARC.cr.st=0;ARC.cr.e=.8;ARC.tf[1]=20;arcHalfSet(0);arcFoul(1,ARC.P[1],'reach')}",190)
+        await shot("empty","()=>{ARC.ft=null;arcHalfSet(0);ARC.state='dead';ARC.timer=99;ARC.per=2;ARC.clock=20;ARC.score=[70,40];ARC.cr.e=.15;ARC.cr.lvv=.58}",40)
+        # 3. record what it sounds like
+        r=await ev("""async()=>{SFX.on=true;arcSndInit();const w=ms=>new Promise(r=>setTimeout(r,ms));for(let i=0;i<100&&!SFX.crB;i++){crMix(.3,false);await w(100);}const c=SFX.c;crOpen();const N=SFX.crN;if(!N)return 'no graph '+c.state;const D=c.createMediaStreamDestination(),an=c.createAnalyser();an.fftSize=2048;N.g.connect(D);N.g.connect(an);const mr=new MediaRecorder(D.stream),ch=[];mr.ondataavailable=e=>ch.push(e.data);const buf=new Float32Array(2048);let pk=0,lv=[];const A=ARC,C=A.cr;A.ft=null;C.st=0;C.hush=0;C.dis=0;A.show=null;A.dm=null;let last=0;const iv=setInterval(()=>{crMix(A.gl.ex,false);an.getFloatTimeDomainData(buf);let m=0,e=0;for(const v of buf){m=Math.max(m,Math.abs(v));e+=v*v;}pk=Math.max(pk,m);lv.push(Math.sqrt(e/2048));},50);mr.start();const T=[],mk=n=>T.push(n+':'+lv.length);
+          mk('murmur');C.e=.25;A.gl.ex=.1;await w(3000);mk('defense');C.e=.7;for(let i=0;i<3;i++){crPlay('def',.65);crPlay('hit',.6,{at:1.12});crPlay('hit',.6,{at:1.4});await w(2240);}mk('three');crPlay('ooh',.4);await w(1000);C.e=.95;crPlay('roar',1.1);crPlay('clap',.7,{at:.25});crPlay('woo',.4,{at:.4});await w(3500);mk('lets');crPlay('lets',.68);[1,1.3,1.6,1.8,2].forEach(a=>crPlay('hit',.55,{at:a}));await w(2900);mk('silenced');C.st=5;crPlay('aww',.8);await w(3500);mk('airball');C.st=0;C.e=.7;crPlay('air',.75);await w(2200);crPlay('air',.75);await w(2200);mk('boo');crPlay('boo',.6);await w(2500);mr.stop();clearInterval(iv);await w(300);const bl=new Blob(ch),ab=new Uint8Array(await bl.arrayBuffer());let s='';for(let i=0;i<ab.length;i+=8192)s+=String.fromCharCode(...ab.subarray(i,i+8192));const seg=T.map((z,i)=>{const [n,k]=z.split(':'),e=T[i+1]?+T[i+1].split(':')[1]:lv.length,q=lv.slice(+k,e);return n+' '+(q.reduce((a,b)=>a+b,0)/q.length).toFixed(3);});return {pk,seg,b:btoa(s)};}""")
+        if isinstance(r,str): print(r)
+        else: print("peak",round(r["pk"],2),r["seg"]);open("crv/crowd.webm","wb").write(base64.b64decode(r["b"]))
+        print("errs",errs);await b.close()
+asyncio.run(main())
