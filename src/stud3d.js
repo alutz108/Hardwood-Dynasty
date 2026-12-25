@@ -36,8 +36,8 @@ ${COM}
 void main(){if(uDepth>.5){o=vec4(1);return;}vec3 N=normalize(vN),E=normalize(uE-vW),R=vR;bool ins=vP==12&&dot(N,E)<0.;if(dot(N,E)<0.&&vP!=11)N=-N;vec3 c=vec3(.5);float gl=.3,sp=.04,sk=0.,an=0.;float ey=(R.y-uF.x)/uF.z,ax=abs(R.x);
 if(vP==0||vP==1){sk=1.;c=uSk;gl=.42;float n=n3(R*7.)*.5+n3(R*19.)*.3+n3(R*60.)*.2;c*=.93+.14*n;
  if(vP==0){float fr=ss(uF.y-.35,uF.y+.05,R.z);
-  float ck=exp(-(pow(ax-.52,2.)/.05+pow(ey+.42,2.)/.05))+.8*exp(-(R.x*R.x/.02+pow(ey+.34,2.)/.03));c=mix(c,c*vec3(1.13,.80,.76),(ck*.45*ss(.05,.35,uSk.g)+vC.y*.35)*fr+vC.y*.25);
-  /* eye sockets and lids */float ed=exp(-(pow(ax-.315,2.)/.030+pow(ey-.02,2.)/.016));c=mix(c,c*vec3(.70,.60,.58),ed*(.40+uX.z*.45)*fr);
+  float ck=exp(-(((ax-.52)*(ax-.52))/.05+((ey+.42)*(ey+.42))/.05))+.8*exp(-(R.x*R.x/.02+((ey+.34)*(ey+.34))/.03));c=mix(c,c*vec3(1.13,.80,.76),(ck*.45*ss(.05,.35,uSk.g)+vC.y*.35)*fr+vC.y*.25);
+  /* eye sockets and lids */float ed=exp(-(((ax-.315)*(ax-.315))/.030+((ey-.02)*(ey-.02))/.016));c=mix(c,c*vec3(.70,.60,.58),ed*(.40+uX.z*.45)*fr);
   /* lips */c=mix(c,uLip,vC.x*(.55+uX.z*.35));gl=mix(gl,.62,vC.x*(.5+uX.z*.4));
   /* eyebrows */float bx=clamp((ax-.12)/.52,0.,1.),by=.215+.075*sin(bx*2.35)-.05*bx,w=mix(.060,.026,bx)*(1.-.30*uX.z),bn=n3(vec3(R.x*60.+R.y*40.,R.y*26.,1.));float b=(1.-ss(w*.45,w*1.15,abs(ey-by)))*ss(.07,.16,ax)*(1.-ss(.58,.68,ax))*fr*(.62+.5*bn);c=mix(c,uBrow,clamp(b,0.,1.)*.92);
   /* hairline shadow and stubble */float bd=0.;if(uF.w>0.){float jw=ss(-.32,-.60,ey-ax*.10)+0.;float ln=ss(.30,.62,ax)*ss(.22,-.10,ey);bd=max(jw,ln*.7)*ss(uF.y-1.35,uF.y-.9,R.z);bd*=1.-.0*ax;float mu=exp(-(pow(ax/.30,4.)+pow((ey+.565)/.055,2.)));bd=max(bd,mu*.95);bd*=1.-vC.x*1.2;bd*=1.-ss(-.52,-.40,ey)*(1.-ss(.42,.60,ax));bd=clamp(bd,0.,1.)*(.55+.6*n3(R*46.));bd*=ss(uF.x-2.5,uF.x-1.9,R.y);c=mix(c,mix(uBrow,vec3(.20,.19,.18),uX.x*.62),clamp(bd*uF.w,0.,.80));gl*=1.-bd*.6*uF.w;}
