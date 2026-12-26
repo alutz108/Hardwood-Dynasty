@@ -5916,12 +5916,13 @@ function runSim(o){if(BUSY||!S||S.phase!=="season")return;BUSY=true;let n=0,hit=
  const over=()=>S.phase!=="season"||(o.until!==undefined&&S.day>o.until)||(o.maxDays&&n>=o.maxDays)||hit!==null||(S.ncaa&&!S.selSeen)||(n>0&&ALERTQ.some(a=>a.stop));
  const tick=()=>{const s=performance.now();while(performance.now()-s<30&&!over()){if(n>0&&!o.stopOnMine&&bigGameCheck())continue;const d=S.day,mine=stepDay();n++;if(mine&&o.stopOnMine)hit=userGames().filter(g=>g.d===d&&g.done).pop()||null;}
   if(!over()){if(performance.now()-t0>120){shown=true;prog(true,`Simming: ${dateOf(Math.min(S.day,LAST))}`);}setTimeout(tick,0);return;}
-  BUSY=false;prog(false);save();render();if(o.after)o.after(hit);const k9=()=>{maybeSel();showAlerts();};if(!ntRun(k9))k9();};
+  BUSY=false;prog(false);save();render();if(o.after)o.after(hit);const k9=()=>{if(maybeSel())STUP=1;else showAlerts();};if(!ntRun(k9))k9();};
  tick();}
 function playNext(){if(S.qm){qmDone();return;}runSim({stopOnMine:true,maxDays:60,after:g=>{if(g)openBox(g.id);}});}
 function watchNext(){runSim({stopOnMine:true,maxDays:60,after:g=>{if(g)openTicker(g.id);}});}
 function simUntil(target){runSim({until:target});}
-function maybeSel(){if(S.phase==="season"&&S.ncaa&&!S.selSeen){S.selSeen=true;save();if(S.day<=FF+1)openSel(0);}}
+let STUP=0;
+function maybeSel(){if(S.phase==="season"&&S.ncaa&&!S.selSeen){S.selSeen=true;save();if(S.day<=FF+1){stuOpen("sel");return true;}}return false;}
 function showLastBox(){const g=userGames().filter(g=>g.done).pop();if(g&&g.d===S.day-1)openBox(g.id);}
 function nextUserGame(){if(S.qm)return S.qg&&!S.qg.done&&!ARC?S.qg:null;if(S.phase!=="season")return null;beforeDay(S.day);return userGames().find(g=>!g.done&&g.d>=S.day)||null;}
 function eliminated(){if(S.day<=CONFN)return false;if(S.day<=CTN){const c=S.ct[T(S.user).conf];return c&&!c.e.includes(S.user)&&!(c.cur||[]).some(x=>x[0]===S.user||x[1]===S.user);}
@@ -6160,7 +6161,7 @@ function setupView(){
 function homeView(){
  if(S.phase==="off")return offseasonView();
  const u=T(S.user),g=nextUserGame();let h="";
- if(S.ncaa&&S.day<=FF+1)h+=`<div class="panel row"><div class="grow"><b>The field is set</b><div class="sm muted">Selection Sunday is in the books.</div></div><button class="btn pri" data-act="selshow">${S.selSeen?"Replay":"Watch"} the show</button></div>`;
+ if(S.ncaa&&S.day<=FF+1)h+=`<div class="panel row"><div class="grow"><b>The field is set</b><div class="sm muted">Selection Sunday is in the books.</div></div><div class="btns"><button class="btn pri" data-act="selstudio">📺 ${S.selSeen?"Replay":"Watch"} the show</button><button class="btn sm" data-act="selshow">Quick reveal</button></div></div>`;
  if(g){const home=g.h===S.user,opp=T(home?g.a:g.h),p=winProb(S.user,opp.id,g.n?0:(home?3.5:-3.5));
   const L=g.n?u:(home?opp:u),Rt=g.n?opp:(home?u:opp);
   h+=`<section class="board" aria-label="Next game"><div class="stripe"><span style="background:#${L.c1}"></span><span style="background:#${Rt.c1}"></span></div>
@@ -6951,7 +6952,7 @@ function stuSched(){if(!STU||STU.paused||STU.typing)return;const b=STU.beats[STU
 function stuConfetti(){if(!STU)return;const u=T(S.user),c=["#"+u.c1,"#"+u.c2,"#f2a900","#ffffff"];for(let i=0;i<40;i++){const d=document.createElement("i");d.className="cf";d.style.left=(R()*100)+"%";d.style.background=c[i%4];d.style.animationDelay=(R()*.8)+"s";d.style.transform=`rotate(${R()*360}deg)`;STU.el.appendChild(d);setTimeout(()=>d.remove(),3600);}}
 function stuEnd(){if(!STU)return;STU.done=true;STU.el.querySelector(".stuCtl").innerHTML=`<button class="btn sm" data-s="replay">Replay</button>${STU.kind==="sel"?`<button class="btn sm pri" data-s="bracket">See the full bracket</button>`:""}<button class="btn sm" data-s="exit">Exit</button>`;
  STU.el.querySelector(".stuCtl").onclick=e=>{const s=e.target.dataset&&e.target.dataset.s;if(s==="replay")stuOpenOld(STU.kind);else if(s==="bracket"){stuClose(true);const ur=userReg(S.ncaa);UI.tab="games";UI.seg.games="bracket";UI.bkReg=ur>=0?ur:0;render();window.scrollTo(0,0);}};}
-function stuClose(rerender){if(STU){if(STU.v3)ssClean(STU);clearTimeout(STU.timer);clearInterval(STU.tw);STU.el.remove();STU=null;document.body.style.overflow="";if(rerender)render();}}
+function stuClose(rerender){if(STU){if(STU.v3)ssClean(STU);clearTimeout(STU.timer);clearInterval(STU.tw);STU.el.remove();STU=null;document.body.style.overflow="";if(rerender)render();if(rerender&&STUP){STUP=0;setTimeout(()=>{if(!STU&&!BUSY)showAlerts();},60);}}}
 
 /* ============ editor ============ */
 function coachName(t){return t.id===S.user&&!S.qm?S.coach.name:(t.coach?(t.coach.fn+" "+t.coach.ln).trim():"");}
