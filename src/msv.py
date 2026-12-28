@@ -1,0 +1,12 @@
+# python3 msv.py FILE TEAM MINS SEED : the clock on a made basket, passes, shot flight and running speeds
+import sys
+s=open('/home/claude/fo/rbt.py').read()
+s=s.replace("window.SB9=0;","""window.SB9=0;window.MV={mk:[],ps:[],sh:[],sp:{},up:[]};let sc0=0,mt=null,ps0=null,sh0=null,cr0=false,up0=null;const ST9=arcStep;window.arcStep=function(dt){const r=ST9.apply(this,arguments),A=ARC,V=MV;if(!A)return r;const n=A.clk9||0,b=A.ball,T=window.TT9=(window.TT9||0)+dt,sc=A.score[0]+A.score[1];
+if(sc!==sc0){if(b.shot||A.state!=='live')mt={t:T,to:A.nx,a:{}};sc0=sc;}
+if(mt){if(!mt.a.ib&&A.state==='inbound')mt.a.ib=T-mt.t;if(!mt.a.ps&&b.pass&&(A.state==='live'||A.state==='inbound'))mt.a.ps=T-mt.t;if(mt.a.ps&&!mt.a.ct&&b.h&&A.state==='live')mt.a.ct=T-mt.t;if(mt.a.ct&&A.crossed){mt.a.cr=T-mt.t;mt.a.off=A.off;V.mk.push(mt.a);mt=null;}else if(T-mt.t>20)mt=null;}
+if(b.pass&&b.pass!==ps0){ps0=b.pass;const p=ps0;V.ps.push([+Math.hypot(p.to.x-p.from.x,p.to.y-p.from.y).toFixed(0),+p.dur.toFixed(2),p.k]);}
+if(b.shot&&b.shot!==sh0){sh0=b.shot;V.sh.push([+Math.hypot(sh0.rim-sh0.sx,25-sh0.sy).toFixed(0),+(sh0.dur||0).toFixed(2),sh0.kind]);}
+if(A.state==='live')A.P.forEach(q=>{const k=(q===b.h?'ball':q.team===A.off?'off':'def')+(A.crossed?' half':' up'),K=V.sp[k]||(V.sp[k]=[]);if(Math.random()<.02)K.push(Math.hypot(q.vx,q.vy));});return r;};""",1)
+s=s.replace("return JSON.stringify({tm,","const V=MV,av=(L,k)=>{const x=L.map(z=>z[k]).filter(z=>z>0).sort((a,b)=>a-b);return x.length?+x[x.length>>1].toFixed(2):null;};const pc=k=>{const L=V.sp[k].sort((a,b)=>a-b);return [.5,.75,.9,.98].map(q=>+L[Math.floor(L.length*q)].toFixed(1));};const bin=(L,w)=>{const o={};L.forEach(([d,t])=>{if(t>0){const k=Math.floor(d/w)*w;(o[k]=o[k]||[]).push(t);}});for(const k in o)o[k]=+(o[k].reduce((a,c)=>a+c,0)/o[k].length).toFixed(2);return o;};document.title=JSON.stringify({make:[0,1].map(t=>{const L=V.mk.filter(m=>m.off===t);return {n:L.length,ib:av(L,'ib'),pass:av(L,'ps'),caught:av(L,'ct'),half:av(L,'cr')};}),pass:bin(V.ps.filter(p=>p[2]==='c'),6),shot:bin(V.sh.filter(p=>p[2]!=='dunk'),5),speed:Object.fromEntries(Object.keys(V.sp).map(k=>[k,pc(k)]))});console.log('MSV '+document.title);return JSON.stringify({tm,",1).replace('pg.on("pageerror"','pg.on("console",lambda m:print(m.text) if m.text.startswith("MSV") else None);pg.on("pageerror"')
+sys.argv=[sys.argv[0],sys.argv[1],sys.argv[2],'msv',sys.argv[3],sys.argv[4]]
+exec(compile(s,'x','exec'))
