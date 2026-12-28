@@ -1,0 +1,5 @@
+import sys,json
+s=open('/home/claude/fo/rbt.py').read()
+s=s.replace("window.SB9=0;","""window.SB9=0;window.TO=[];const ctx=()=>{const A=ARC,h=A.ball.h,q=h||A.igL;return `clk${Math.round(A.shot)} ${h?'i'+h.i+(h.post?' post':'')+(h.ig?' ig:'+h.ig.p:'')+(h.mvT>0?' mv:'+h.mvK:'')+' d'+Math.round(rd9(h)):'nohold'} ${A.pl?A.pl.k:A.pr?'pr':''}`;};const T1=arcTurnover;window.arcTurnover=function(b,g,t){if(!b.team)TO.push('STL '+t.slice(0,60)+' | '+ctx());return T1.apply(this,arguments);};const T2=arcTO9;window.arcTO9=function(h,t){if(h.team)TO.push('TO9 '+t.slice(0,60)+' | '+ctx());return T2.apply(this,arguments);};const T3=arcOut;window.arcOut=function(t){if(!t&&ARC.off)TO.push('OUT | '+ctx());return T3.apply(this,arguments);};const T4=arcLoose;window.arcLoose=function(){if(ARC.off)TO.push('LOOSE | '+ctx());return T4.apply(this,arguments);};""",1)
+s=s.replace("return JSON.stringify({tm,","return JSON.stringify({TO,tm,",1).replace('open(f"rb_{TAG}','j=json.loads(r);print(t,j["pz"],j["score"],len(j["TO"]));print(chr(10).join(j["TO"]));open(f"tr_{TAG}')
+exec(compile(s,'x','exec'))
