@@ -8,7 +8,7 @@ def r(a,b,n=1):
 r("/* \"all ; home ; away ; classic\" */","""/* "all ; home ; away ; classic ; alternate"
    ss shoulder stripes (1 cut to a point, 2 colored shoulders) sX sY their colors, vn V at the neck, hm stripes at the hem of the shorts (1 one, 2 two) hX hY their colors, sp side art for the shorts only,
    db two thin stripes for trim, st first word over the number and second under it, wc wo color and outline of the word only, o2 a second outline */""")
-r("sb,nb:!!o.nb};}","""sb,nb:!!o.nb,ss:+o.ss||0,sX:C(o.sX,t.c2),sY:C(o.sY,wh),vn:+o.vn||0,hm:+o.hm||0,hX:C(o.hX,tr),hY:C(o.hY,t2),sp:o.sp===undefined?(+o.sd||0):+o.sp,db:!!o.db,st:!!o.st,wc:C(o.wc)||num,wo:o.wo===undefined?ol:C(o.wo),o2:C(o.o2)};}
+r("sb,nb:!!o.nb};}","""sb,nb:!!o.nb,ss:+o.ss||0,sX:C(o.sX,t.c2),sY:C(o.sY,wh),vn:+o.vn||0,hm:+o.hm||0,hX:C(o.hX,tr),hY:C(o.hY,t2),sp:o.sp===undefined?(+o.sd||0):+o.sp,db:+o.db>0,st:+o.st>0,wc:C(o.wc)||num,wo:o.wo===undefined?ol:C(o.wo),o2:C(o.o2)};}
 const kHas=(t,w)=>w!=="x"||((KD[t.name]||"").split(";")[4]||"").trim().length>0,kAll=t=>["h","a","c","x"].filter(w=>kHas(t,w));""")
 r('v==="1"?t.c1:v==="2"?t.c2:v==="w"?wh','v==="1"?o.r1||t.c1:v==="2"?o.r2||t.c2:v==="w"?wh')
 r("...kParse(t,D[{h:1,a:2,c:3}[w]])}","...kParse(t,D[{h:1,a:2,c:3,x:4}[w]])}")
