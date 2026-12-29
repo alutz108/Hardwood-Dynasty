@@ -7,6 +7,9 @@ async def main():
         S="()=>{const g=nextUserGame();return JSON.stringify([g.id,UI.kitG,UI.kit||null,UI.kit2||null,[...document.querySelectorAll('[data-act=arcset][aria-pressed=true][data-k^=kit]')].map(e=>e.dataset.k+':'+e.dataset.v)])}"
         async def seq(t):
             print("==",t,await ev(S));L=await ev("()=>[...document.querySelectorAll('[data-act=arcset][data-k^=kit]')].map(e=>[e.dataset.k,e.dataset.v])")
+            L=[]
+            for tb,kk in (('kit','kit'),('kit2','kit2')):
+                await pg.click(f'[data-act=arcset][data-k=kitt][data-v={tb}]');L+=[('kitt',tb)]+[tuple(x) for x in await ev("k=>[...document.querySelectorAll('[data-act=arcset][data-k='+k+']')].map(e=>[e.dataset.k,e.dataset.v])",kk)]
             for k,v in L:
                 await pg.click(f'[data-act=arcset][data-k={k}][data-v={v}]');await pg.wait_for_timeout(60);r=await ev(S);ok=('"%s:%s"'%(k,v)) in r;print("  ",k,v,"ok" if ok else "NOT PICKED",r)
         await pg.goto("file:///home/claude/fo/index_fo.html");await pg.wait_for_timeout(1200);await pg.keyboard.press("a");await pg.wait_for_timeout(400)
