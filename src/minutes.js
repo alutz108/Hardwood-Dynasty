@@ -7,6 +7,8 @@ const LNK=Object.keys(LND),lnOn=k=>!(S.lnOff||{})[k],lnCustom=()=>!!S&&S.autoLin
 function lnRound(m){const q=m.map(v=>Math.floor(v)),r=m.map((v,i)=>[v-q[i],i]).sort((a,b)=>b[0]-a[0]);let left=Math.round(m.reduce((a,b)=>a+b,0))-q.reduce((a,b)=>a+b,0);for(let i=0;left>0&&i<r.length*2;i++){const k=r[i%r.length][1];if(q[k]<40&&m[k]>0){q[k]++;left--;}}return q;}
 /* hand out whatever nobody has yet: first to whoever is short of a normal share, then to the best man with room */
 function lnFill(m,d){m=m.slice();const t=ROTM[rotSz()][2]||MIN;let n=Math.round(200-m.reduce((a,b)=>a+b,0));for(let g=0;n>0&&g<400;g++){let b=-1,bs=-1e9;for(let i=0;i<d.length;i++){if(m[i]>=40)continue;const w=(t[i]||0)-m[i],v=w>0?100+w:m[i]>=36?-200:d[i].ovr-m[i]*.6;if(v>bs){bs=v;b=i;}}if(b<0)break;m[b]++;n--;}return m;}
+/* the order the staff would use */
+function lnStaff(){const a=S.autoLineup;S.autoLineup=true;DCACHE=null;const o=playable(T(S.user)).map(p=>p.id);S.autoLineup=a;DCACHE=null;return o;}
 const lnSum=d=>d.reduce((a,p)=>a+((S.mins||{})[p.id]||0),0);
 /* taking over from the staff starts from their numbers */
 function lnTake(){const u=T(S.user),d=playable(u);if(lnCustom())return d;const m=lnRound(minutesFor(u,d));S.order=d.map(p=>p.id);S.mins={};d.forEach((p,i)=>S.mins[p.id]=m[i]);S.autoLineup=false;DCACHE=null;return playable(u);}
@@ -55,14 +57,14 @@ document.addEventListener("change",e=>{const el=e.target;if(!S||!el.dataset||!el
 function lnKeep(sel){const P=[...document.querySelectorAll("[data-sc]")].map(e=>[e.dataset.sc,e.scrollTop]),y=scrollY;render();P.forEach(([k,t])=>{const e=document.querySelector(`[data-sc="${k}"]`);if(e)e.scrollTop=t;});scrollTo(0,y);const f=sel&&document.querySelector(sel);if(f){f.focus({preventScroll:true});if(GP.el&&!GP.el.isConnected){const q=f.getBoundingClientRect();gpFocus({e:f,x:q.left+q.width/2,y:q.top+q.height/2},false);}}}
 document.addEventListener("click",e=>{const el=e.target.closest&&e.target.closest("[data-act]");if(!el||!S)return;const a=el.dataset.act,v=el.dataset.v,k=el.dataset.k;
  if(a==="lnmv"){const c=lnTake()&&S.mins[+v]||0;if(lnPut(+v,c+ +el.dataset.d))toast("All 200 minutes are given out. Take some from somebody else first.");save();lnKeep(`[data-lnr="${v}"]`);}
- else if(a==="lnwho"){if(v==="me")lnTake();else{S.autoLineup=true;delete S.mins;DCACHE=null;toast("The computer has it.");}save();lnKeep(`[data-act="lnwho"][data-v="${v}"]`);}
+ else if(a==="lnwho"){if(v==="me")lnTake();else{delete S.mins;DCACHE=null;const u=T(S.user),mine=playable(u).map(p=>p.id),au=lnStaff();if(mine.slice(0,5).every(i=>au.slice(0,5).includes(i)))S.autoLineup=true;DCACHE=null;toast("The computer has your minutes.");}save();lnKeep(`[data-act="lnwho"][data-v="${v}"]`);}
  else if(a==="lnrest"){const d=lnTake(),m=lnFill(d.map(p=>S.mins[p.id]||0),d);d.forEach((p,i)=>S.mins[p.id]=m[i]);save();lnKeep(".mn-r");}
  else if(a==="lnclr"){const d=lnTake();d.forEach(p=>S.mins[p.id]=0);save();lnKeep(".mn-r");}
- else if(a==="rotsz"){S.rot={sz:v};S.autoLineup=true;delete S.mins;DCACHE=null;save();lnKeep(`[data-act="rotsz"][data-v="${v}"]`);}
+ else if(a==="rotsz"){S.rot={sz:v};delete S.mins;DCACHE=null;save();lnKeep(`[data-act="rotsz"][data-v="${v}"]`);}
  else if(a==="rotau"){UI.subs=v;lsSet("hdSubs",v);lnKeep(`[data-act="rotau"][data-v="${v}"]`);}
  else if(a==="lnt"){UI.lnT=v;lnKeep(`[data-act="lnt"][data-v="${v}"]`);}
  else if(a==="lnau"){S.lnOff=S.lnOff||{};if(el.dataset.d==="1")delete S.lnOff[v];else S.lnOff[v]=1;save();lnKeep(`[data-act="lnau"][data-d="${el.dataset.d}"]`);}
- else if(a==="lnreset"){if(v==="st"){S.order=null;S.autoLineup=true;delete S.mins;DCACHE=null;}else if(S.lns)delete S.lns[v];save();lnKeep(`[data-act="lnt"][data-v="${v}"]`);}
+ else if(a==="lnreset"){if(v==="st"){const c=lnCustom(),o=lnStaff();if(c)S.order=o;else S.autoLineup=true;DCACHE=null;}else if(S.lns)delete S.lns[v];save();lnKeep(`[data-act="lnt"][data-v="${v}"]`);}
  else if(a==="lnpick")lnPick(k,+v);
  else if(a==="lnset"){const d=playable(T(S.user)),L=lnGet(k,d).map(p=>p.id),i=L.indexOf(+el.dataset.d);if(i>=0&&!L.includes(+v)){L[i]=+v;(S.lns=S.lns||{})[k]=L;save();}UI.modal=null;render();}});
 /* ---- during a game ---- */
