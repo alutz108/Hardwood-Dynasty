@@ -26,10 +26,13 @@ r("gl.bindBuffer(gl.ARRAY_BUFFER,g.dyn.ib);gl.bufferSubData(gl.ARRAY_BUFFER,0,g.
 # ---- 5. soft shadows: same five looks, one turn of the wheel instead of five
 r("int N9=uShOn>.8?10:5;","if(uShOn<.8){float c=cos(a),e=sin(a);r*=.5;mat2 m=mat2(c,e,-e,c);vec2 k=vec2(.00083,.00125)*r;float z=q.z-.0009;return (texture(uShT,vec3(q.xy+m*vec2(.01921,.31564)*k,z))+texture(uShT,vec3(q.xy+m*vec2(-.09935,-.53864)*k,z))+texture(uShT,vec3(q.xy+m*vec2(.21165,.67469)*k,z))+texture(uShT,vec3(q.xy+m*vec2(-.34541,-.76203)*k,z))+texture(uShT,vec3(q.xy+m*vec2(.49357,.81018)*k,z)))*.2;}int N9=uShOn>.8?10:5;")
 # ---- 7. replays and close-ups on a laptop: same light setup as live play, and their own sharpness so a slow replay doesn't blur the game after it
-r("const L9=g.lap&&!g.rp&&!(ARC&&ARC.show)","const L9=g.lap&&!(ARC&&ARC.show)")
+r("const L9=g.lap&&!g.rp&&!(ARC&&ARC.show)","const L9=g.lap,sh9=ARC&&ARC.show")
+r("L9?gl.COLOR_BUFFER_BIT:gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT","L9&&!sh9?gl.COLOR_BUFFER_BIT:gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT")
+r("gl.uniform1i(u.uS,0);gl.uniform1i(u.uB,1);tx(0,t.rs.t);","gl.uniform1i(u.uS,0);gl.uniform1i(u.uB,1);tx(0,RT);")
 r("if(!g.lo&&!(g.lap&&lkC()&&!A.show&&!g.rp)){ip(1)","if(!g.lo&&!(g.lap&&lkC()&&!A.show)){ip(1)")
-r("if(!gvOn()){if(G.n)gvSet(g,0);g.ft=[];return;}","if(!gvOn()){if(G.n)gvSet(g,0);g.ft=[];return;}const cz=!!(g.lap&&ARC&&(g.rp||ARC.show||ARC.cc&&ARC.cc.k==='sq'));if(cz!==!!G.cz){const o=G.n,c=G.cap;G.cz=cz;G.cap=G.c2||0;G.c2=c;G.t0=null;G.up=0;const n=G.a2===undefined?Math.max(1,o):G.a2;G.a2=o;gvSet(g,n);return;}")
+r("if(!gvOn()){if(G.n)gvSet(g,0);g.ft=[];return;}","if(!gvOn()){if(G.n)gvSet(g,0);g.ft=[];return;}const cz=!(g.lap&&ARC)?0:ARC.show?2:g.rp||ARC.cc&&ARC.cc.k==='sq'?1:0;if(cz!==(G.cz||0)){const L=G.L9||(G.L9=[]),o=G.cz||0;L[o]=[G.n,G.cap];G.cz=cz;const z=L[cz]||[0,0];G.cap=z[1];G.t0=null;G.up=0;gvSet(g,Math.max(cz,z[0]));return;}")
 r('lsSet("hdLvl",String(n));','if(!G.cz)lsSet("hdLvl",String(n));')
+r("&&G.n>0&&G.hold<=0)","&&G.n>(G.cz||0)&&G.hold<=0)")
 r("G.cap=UI.gvCap=m;","G.cap=m;if(!G.cz)UI.gvCap=m;")
 # ---- 6. garbage
 r("nl:(a,b,t)=>{const s=a[0]*b[0]+a[1]*b[1]+a[2]*b[2]+a[3]*b[3]<0?-1:1,o=[0,1,2,3].map(i=>a[i]*(1-t)+s*b[i]*t),l=Math.hypot(...o)||1;return o.map(v=>v/l);}","nl:(a,b,t)=>{const s=a[0]*b[0]+a[1]*b[1]+a[2]*b[2]+a[3]*b[3]<0?-1:1,u=1-t,x=a[0]*u+s*b[0]*t,y=a[1]*u+s*b[1]*t,z=a[2]*u+s*b[2]*t,w=a[3]*u+s*b[3]*t,l=Math.sqrt(x*x+y*y+z*z+w*w)||1;return [x/l,y/l,z/l,w/l];}")
