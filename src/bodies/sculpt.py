@@ -6,10 +6,10 @@ def macro(mu,we,hh=.42,pp=.75):
         for w,b in we.items(): L+=[(R+f'universal-male-young-{m}-{w}',a*b),(R+f'height/male-young-{m}-{w}-maxheight',a*b*hh),(R+f'proportions/male-young-{m}-{w}-idealproportions',a*b*pp)]
     return L
 old=macro({'maxmuscle':.62,'averagemuscle':.38},{'averageweight':.86,'minweight':.14})
-new=macro({'maxmuscle':1.12,'averagemuscle':-.12},{'averageweight':.92,'minweight':.08})
+new=macro({'maxmuscle':.98,'averagemuscle':.02},{'averageweight':.92,'minweight':.08})
 ex=[]
-for s in 'lr': ex+=[(f'arms/{s}-upperarm-shoulder-muscle-incr',.55),(f'arms/{s}-upperarm-muscle-incr',.45),(f'arms/{s}-lowerarm-muscle-incr',.50),(f'legs/{s}-lowerleg-muscle-incr',.55),(f'legs/{s}-upperleg-muscle-incr',.35)]
-ex+=[('torso/torso-vshape-incr',.45),('torso/torso-muscle-dorsi-incr',.35),('torso/torso-muscle-pectoral-incr',.40)]
+for s in 'lr': ex+=[(f'arms/{s}-upperarm-shoulder-muscle-incr',.12),(f'arms/{s}-upperarm-muscle-incr',.30),(f'arms/{s}-lowerarm-muscle-incr',.42),(f'legs/{s}-lowerleg-muscle-incr',.55),(f'legs/{s}-upperleg-muscle-incr',.35)]
+ex+=[('torso/torso-vshape-incr',.0),('torso/torso-muscle-dorsi-incr',.12),('torso/torso-muscle-pectoral-incr',.40)]
 d=tdelta(new)-tdelta(old)+tdelta([(k,w) for k,w in ex if os.path.exists(MP+'targets/'+k+'.target.gz')])
 X=V+d;J0=jpts(V);J1=jpts(X);d=d-W@(J1-J0)          # joints stay where the skeleton is
 f=1-SS(17.6,18.5,V[:,1])*.75;hand=W[:,[order.index(n) for n in('LeftHand','RightHand','LeftFingerBase','RightFingerBase','LeftHandFinger1','RightHandFinger1','LThumb','RThumb')]].sum(1);f*=1-hand*.7
@@ -24,7 +24,7 @@ print('move',np.abs(d[bv]).max(0),{b:np.linalg.norm(d[bv][W[bv].argmax(1)==i],ax
 np.save('d.npy',d)
 if __name__=='__main__':
     from rend import scene
-    Xn=recut(V+d,W);Xo=recut(V,W);u=np.unique(BT);mp=-np.ones(len(V),int);mp[u]=np.arange(len(u));T=mp[BT];O=[]
+    Xn=shape(d);Xo=recut(V,W);u=np.unique(BT);mp=-np.ones(len(V),int);mp[u]=np.arange(len(u));T=mp[BT];O=[]
     c,s_=np.cos(.75),np.sin(.75);Rm=np.array([[c,0,s_],[0,1,0],[-s_,0,c]])
     for i,(X,yw) in enumerate(((Xo,0),(Xn,0),(Xo,1),(Xn,1))): Y=X@Rm.T if yw else X;O.append((str(i),(Y+[i*3.4-5.1,0,0])[u],T,(.35,.2,.13),None))
     scene(O,'/tmp/claude-0/s/262365429612/scratchpad/sc2.png',cam=(0,19,36),at=(0,18.6,.5),fov=21,res=(1500,560),spl=28)

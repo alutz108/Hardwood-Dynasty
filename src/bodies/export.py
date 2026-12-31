@@ -4,9 +4,9 @@ from PIL import Image
 import io
 zs=np.load('shorts.npz');zj=np.load('jersey.npz');AT=np.load('atlas.npy');AT=np.load('atlas.npy');skao=np.load('skao.npy');CS=2.0
 d=np.load('d.npy');rec=rec1.copy();P=P1.copy();N=N1.copy()
-S_=np.where(sk)[0];P[S_]+=d[SV]
+S_=np.where(sk)[0];P[S_]=P1o[S_]+(XB-V0c)[SV]
 # shading comes from a harder sculpt than the outline: deeper cuts between muscles
-X=recut(V+d,W);L,_=lap(len(V),BF.tolist());Q=X.copy()
+X=XB.copy();L,_=lap(len(V),BF.tolist());Q=X.copy()
 for _ in range(10): Q=Q+(L@Q-Q)*.6
 KU=float(os.environ.get('KU','1.1'));KM=float(os.environ.get('KM','.9'))
 hw_=SS(17.6,18.2,V[:,1])[:,None];nB=vnorm(X+(d*KM+0)*(1-hw_)+(X-Q)*(KU*(1-hw_)+.45*hw_),BT);nA=vnorm(recut(V,W),BT);n=N[S_]+(nB[SV]-nA[SV]);N[S_]=n/np.linalg.norm(n,axis=1,keepdims=True)
@@ -40,4 +40,4 @@ g=Image.fromarray((np.concatenate([AT[...,i] for i in range(3)],0)*255).round().
 e=lambda x:base64.b64encode(x).decode();o=dict(HPA);o['mesh']=e(mesh);o['v3']=1;o['lit']=e(lit);o['cs']=CS;o['rg']=RG;o['cl']=e(bf.getvalue())
 if os.path.exists('skin3.jpg'): o['skin']=e(open('skin3.jpg','rb').read())
 js='/* Player body: MakeHuman/MPFB (CC0). Motion: data obtained from mocap.cs.cmu.edu. */\nwindow.HPA='+json.dumps(o,separators=(',',':'))+';\n'
-open('/home/claude/fo/players3.js','w').write(js);print('file KB',len(js)//1024)
+open('/home/claude/fo/players4.js','w').write(js);print('file KB',len(js)//1024)

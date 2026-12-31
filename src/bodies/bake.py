@@ -72,4 +72,4 @@ if __name__=='__main__':
         im,cv_=chart(ref,JAx,nr,ao,T2,np.ones(len(T2),bool),512,256,*YJ);print('jersey',st_,'cover %.2f ao %.2f'%(cv_,ao.mean()),flush=True);AT[st_*256:st_*256+256,512:1024]=inset(pack(im),512,256)
     np.save('atlas.npy',AT);Image.fromarray((AT*255).astype('u1')).save('/tmp/claude-0/s/262365429612/scratchpad/atlas.png')
     # contact shade on the skin, with the uniform on
-    d=np.load('d.npy');q=np.where(sk)[0];Pn=P1[q]+d[SV];no=vnorm(XB,BT)[SV];st=time.time();ao=occ(Pn,N1[q],[(body0,Bt),(zs['s0'],T3),(zj['s0'],T2)],far=2.2);np.save('skao.npy',ao);print('skin ao',ao.mean(),time.time()-st)
+    d=np.load('d.npy');q=np.where(sk)[0];Pn=P1o[q]+(XB-V0c)[SV];no=vnorm(XB,BT)[SV];st=time.time();ao=occ(Pn,N1[q],[(body0,Bt),(zs['s0'],T3),(zj['s0'],T2)],far=2.2);np.save('skao.npy',ao);print('skin ao',ao.mean(),time.time()-st)

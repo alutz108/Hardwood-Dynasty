@@ -44,3 +44,12 @@ def recut(X,W_):
     b=~a&(y>6.35)&(y<7.6)&(ax>.5)&(ax<2.4);y1=6.35+(y-6.35)*2.35
     X[a,0]*=fx[a];X[a,2]=.36+(X[a,2]-.36)*fz[a]
     return X
+
+# real men, measured: a 6'6" 206 lb player is about 33 inches around the waist, not 25. [height on the body, wider, deeper]
+RPT=np.array([[10.2,1,1],[10.6,1.0,1.04],[11.0,1.02,1.10],[11.5,1.055,1.19],[12.0,1.085,1.24],[12.5,1.125,1.27],[13.0,1.155,1.30],[13.5,1.205,1.31],[14.0,1.205,1.235],[14.5,1.115,1.185],[15.0,1.035,1.13],[15.6,1.01,1.07],[16.3,.98,1.03],[17.0,.975,1.0],[17.6,1,1]])
+_arm=[i for i,n in enumerate(order) if re.search('Arm|Hand|Finger|Thumb',n)]
+def repro(X,W_):
+    X=X.copy();y=X[:,1];w=1-np.clip(W_[:,_arm].sum(1)/np.maximum(W_.sum(1),1e-6),0,1);w=w*SS(2.75,2.35,np.abs(X[:,0]))*(y>10.2)*(y<17.6)
+    fx=1+(np.interp(y,RPT[:,0],RPT[:,1])-1)*w;fz=1+(np.interp(y,RPT[:,0],RPT[:,2])-1)*w;X[:,0]*=fx;X[:,2]=.36+(X[:,2]-.36)*fz;return X
+V0c=recut(V,W);P1o=P1;P1=P1.copy();P1[sk]+=(repro(V0c,W)-V0c)[SV];_c=(PT==2)|(PT==3);P1[_c]=repro(P1o,WT)[_c]
+def shape(d): return repro(recut(V+d,W),W)

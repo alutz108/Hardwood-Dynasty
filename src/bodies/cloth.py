@@ -3,7 +3,7 @@ from base import *
 import bpy,time
 from scipy.spatial.transform import Rotation as Ro
 OUT='/home/claude/pm/'
-d=np.load('d.npy');XB=recut(V+d,W)
+d=np.load('d.npy');XB=shape(d)
 def sub1(P,T,A):                       # split every triangle in four
     E=np.sort(np.r_[T[:,[0,1]],T[:,[1,2]],T[:,[2,0]]],1);u,inv=np.unique(E,axis=0,return_inverse=True);inv=inv.ravel();n=len(P);m=len(T)
     a,b,c=n+inv[:m],n+inv[m:2*m],n+inv[2*m:]
@@ -145,17 +145,17 @@ def jersey():
     q,T=part(2);P=P1[q].copy();w=WT[q];w=w/w.sum(1,keepdims=True);n=vnorm(P,T);tb=cKDTree(XB[u]);bn=vnorm(XB,BT)[u];e=rec0['uv'][q,0]/32767*20.
     st=P+n*.03;by=np.zeros(len(P),bool)
     for _ in range(8):
-        dd,k=tb.query(st,k=4);g=((st[:,None]-XB[u][k])*bn[k]).sum(2).min(1);tg=np.where(st[:,1]<12.7,.08,.13+.03*SS(16.4,17.2,st[:,1]));st+=bn[k[:,0]]*np.clip(tg-g,-.10*(st[:,1]<12.7),.2)[:,None]
+        dd,k=tb.query(st,k=4);g=((st[:,None]-XB[u][k])*bn[k]).sum(2).min(1);tg=np.where(st[:,1]<12.7,.08,.13+.03*SS(16.4,17.2,st[:,1])+.10*SS(12.7,14.0,st[:,1])*SS(16.4,15.2,st[:,1]));st+=bn[k[:,0]]*np.clip(tg-g,-.10*SS(16.6,15.6,st[:,1]),.2)[:,None]
     Lp,_=lap(len(st),T.tolist())
     for _ in range(4): st=st+(Lp@st-st)*.35
     y=st[:,1];cz=.30;ed=SS(.05,.8,e);an=np.arctan2(st[:,0],st[:,2]-cz);fw=SS(16.0,13.6,y)*SS(11.9,12.7,y)*ed;L=np.hypot(st[:,0],st[:,2]-cz)
     pl=np.sin(an*9+1.0*np.sin(an*2+.7)+(y-13)*.55*np.sign(st[:,0]))*.55+np.sin(an*5+2.+(y-13)*.8)*.45;f_=1+JA*fw*(pl+.35)/np.maximum(L,.3);st[:,0]*=f_;st[:,2]=cz+(st[:,2]-cz)*f_
-    g=1+(.05*SS(17.4,16.4,y)+.11*SS(16.2,14.6,y)+.16*SS(14.6,12.6,y))*ed
-    rs=st.copy();rs[:,0]*=g;rs[:,2]=cz+(st[:,2]-cz)*(1+(g-1)*1.15);rs[:,1]=vint(y,16.4,lambda v:1+.03*SS(16.4,15.4,v)+.13*SS(14.6,13.2,v))
+    g=1+(.04*SS(17.4,16.4,y)+.06*SS(16.2,14.6,y)+EW*SS(14.8,13.2,y))*ed
+    rs=st.copy();rs[:,0]*=g+.02*SS(14.8,13.6,y)*ed;rs[:,2]=cz+(st[:,2]-cz)*(1+(g-1)*.75);rs[:,1]=vint(y,16.4,lambda v:1+.02*SS(16.4,15.4,v)+EL*SS(14.6,13.0,v))
     A=np.c_[rs,P1[q],w,e];C,TT,A2=clean(st,T,A,9000);print('jersey',len(C),len(TT),C.min(0).round(2),C.max(0).round(2),flush=True)
     pin=np.where(C[:,1]<11.95,1.,0);ws=A2[:,6:37];ws/=ws.sum(1,keepdims=True)
     R=drape(C,TT,A2[:,:3],pin,[('n',None),('bent',BENT)],'jersey',bend=BD,ten=13,q=7,self_=False,settle=70,move=34,hold=34)
     R=[hemfix(r,TT,A2[:,37],.45) for r in R];k,b=closest(st,C,TT)
     np.savez(OUT+'jersey.npz',q=q,T=TT,C=C,ref=A2[:,3:6],w=ws,s0=R[0],s1=R[1],u1=unlbs(R[1],ws,BENT),st=st,gT=T,gk=k,gb=b,e=A2[:,37])
-BD=float(os.environ.get('BD','.7'));FL=float(os.environ.get('FL','.12'));FA=float(os.environ.get('FA','.17'));JA=float(os.environ.get('JA','.11'))
+BD=float(os.environ.get('BD','.7'));FL=float(os.environ.get('FL','.12'));FA=float(os.environ.get('FA','.17'));JA=float(os.environ.get('JA','.10'));EW=float(os.environ.get('EW','.05'));EL=float(os.environ.get('EL','.06'))
 if __name__=='__main__': {'s':shorts,'j':jersey}[sys.argv[1]]()
