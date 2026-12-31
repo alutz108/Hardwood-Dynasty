@@ -1,0 +1,18 @@
+/* ============ when a coach moves, his players look at where he went ============ */
+const cfW=t=>t&&t.went!==undefined&&t.went!==null?T(t.went):null,cfN=id=>id===S.user?S.coach.name:T(id).coach?`${T(id).coach.fn} ${T(id).coach.ln}`:"his old coach";
+/* 0 to 1: how much this player wants to stay with the coach who left. 0 when he couldn't play at the new school */
+function cfTie(p,t,i){const w=cfW(t);if(!w||w.id===t.id||lvUsed(p))return 0;const me=w.id===S.user;if(me&&p.pmb===S.year)return 0;
+ const v=p.ovr+(p.yr<=2?Math.max(0,p.pot-p.ovr)*.3:0),lv=clamp((v-w.pr*.4-33.5)/8,0,1),up=clamp(1-(p.ovr-w.pr*.4-57)/12,.25,1);if(!lv)return 0;
+ const n=t.wyr===undefined?2:t.wyr,tg=Math.min(p.yr,Math.max(1,n));let s=.16+.1*Math.min(3,tg)+(n>p.yr?.15:0)+(i<5?.2:i<8?.1:-.05)+clamp(sfit(p,styleOf(w))*.08,-.12,.12)+(lvHeart(p)-.5)*.34+(p.ovr>=w.pr*.4+46?.07:0);
+ if(me)s+=clamp((moodOf(p)-60)/220,-.2,.18)+(p.pmk===S.year?.12:0)+.06;return clamp(s,.04,1)*lv*up;}
+/* the ones who are coming with him, and the ones thinking about it */
+function cfMoves(){const M={};(S.portal||[]).forEach(e=>{if(e.cs===undefined||e.from<0)return;(M[e.from]=M[e.from]||{from:e.from,to:e.cs,L:[]}).L.push(e);});const u=T(S.user);return Object.values(M).map(m=>{m.L.sort((a,b)=>(b.fol!==undefined)-(a.fol!==undefined)||b.p.ovr-a.p.ovr);m.top=Math.max(...m.L.map(e=>e.p.ovr));m.near=m.to===S.user?3:T(m.to).conf===u.conf||T(m.from).conf===u.conf?1:0;return m;}).sort((a,b)=>b.near-a.near||b.top-a.top);}
+const cfP=e=>`${rxNm(e.p)} (${e.p.pos}, ${sc(e.p.ovr)})`,cfAnd=L=>L.length<2?L.join(""):L.slice(0,-1).join(", ")+" and "+L[L.length-1];
+function cfLine(m){const a=m.L.filter(e=>e.fol!==undefined),b=m.L.filter(e=>e.fol===undefined),me=m.to===S.user,o=[];if(a.length)o.push(me?`${cfAnd(a.map(cfP))} want${a.length>1?"":"s"} to follow you.`:`${cfAnd(a.map(cfP))} ${a.length>1?"are":"is"} likely to follow him.`);if(b.length)o.push(`${cfAnd(b.slice(0,4).map(cfP))} ${me?`${b.length>1?"are":"is"} open to it.`:"might."}`);return o.join(" ");}
+function cfNews(){const L=cfMoves(),me=L.find(m=>m.to===S.user),o=L.filter(m=>m!==me).slice(0,8),old=S.teams.find(t=>t.went===S.user);
+ if(o.length)inboxAdd("Recruiting","Coaches on the move, and who might go with them",o.map(m=>`${cfN(m.to)} left ${T(m.from).name} for ${T(m.to).name}. ${cfLine(m)}`).join("\n")+"\nThey're all in the portal, so you can still go after them.","recruit");
+ if(old)inboxAdd("Recruiting",me?`${me.L.length} of your old players ${me.L.length>1?"are":"is"} in the portal`:`Nobody from ${old.name} followed you`,me?`${cfLine(me)}\nThey don't sign on their own. Offer them when the portal opens, and they'll take less NIL to play for you again.`:`The ones good enough to play at ${T(S.user).name} are staying put.`,"recruit");}
+/* on the Departures page */
+function cfList(){const L=cfMoves().slice(0,8);return L.length?`<h3 style="margin-top:14px">Coaches on the move</h3><div class="list">${L.map(m=>`<div class="li" style="flex-wrap:wrap">${badge(T(m.to),28)}<div class="grow"><div style="font-weight:600">${esc(m.to===S.user?`You left ${T(m.from).name}`:`${cfN(m.to)}, ${T(m.from).name} to ${T(m.to).name}`)}</div><div class="sm muted">${esc(cfLine(m))}</div></div></div>`).join("")}</div>`:"";}
+const cfTx=e=>e.cs===undefined?"":e.cs===S.user?`You coached him at ${fromName(e)}${e.fol!==undefined?"":", and he'd play for you again"}.`:e.fol!==undefined?`He played for ${cfN(e.cs)} at ${fromName(e)}.`:`His coach, ${cfN(e.cs)}, is at ${T(e.cs).name} now.`;
+const cfTag=e=>e.cs===undefined?"":e.cs===S.user?" · you coached him":` · coach went to ${T(e.cs).name}`;
