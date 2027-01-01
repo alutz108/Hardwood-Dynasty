@@ -36,7 +36,7 @@ r('if(!BX&&hq&&LT<.8){let u=0;ring.forEach(s=>{if(s.side[0]==="S")return;','if(h
 r('h9=Math.min(2,P.gh*.35+.6);Q([a[0],y+h9','h9=Math.min(BD.fr,Math.min(4,P.gh*.55+.9)+.4);Q([a[0],y+h9')
 # rafters
 i=s.index("  if(v.t){const gd=lum(ht.c1)<.6?\"#f3c64a\":\"#14181f\";let nt=BN.n.map(");e=s.index("  /* words: the building's name on the far wall",i)
-s=s[:i]+'  const hg={P,K,v,ht,H,BX,SD,X0,X1,Z0,Q,lk,im,x1,x2,in1,wall,endTop,hq,far};if(v.t)arHang(hg);g.dims={LE:SD.E,LW:SD.W,kW:!!(P.kp&&P.kp.W),WL,xe,Z0,dm,H,topY,L:SD.S.length?SD.S:SD.N,box:BX,B:BD,cb:P.cb||"E",cbY:hg.cbY||H*.6,cbD:hg.cbD||5,topR:Math.min(H-8,68)};\n'+s[e:]
+s=s[:i]+'  const hg={P,K,v,ht,H,BX,SD,X0,X1,Z0,Q,lk,im,x1,x2,in1,wall,endTop,hq,far};if(v.t)arHang(hg);g.dims={LS:SD.S,LC:SD.SW,LE:SD.E,LW:SD.W,kW:!!(P.kp&&P.kp.W),WL,xe,Z0,dm,H,topY,L:SD.S.length?SD.S:SD.N,box:BX,B:BD,cb:P.cb||"E",cbY:hg.cbY||H*.6,cbD:hg.cbD||5,topR:Math.min(H-8,68)};\n'+s[e:]
 r('BN=arBanners(v),lk=Math.max(0,.34-LT*.34)','lk=Math.max(0,.34-LT*.34)')
 r('BX?y:long?Math.min(H-5,yB+10.5):','BX?y:long?Math.min(H-5,endTop(sd)+15):')
 r('  if(g.arT)try{g.gl.deleteTexture(g.arT);}catch(e){}','''  /* a cloth on the rail with the name of the student section on it */if(v.t&&hq&&Object.keys(ST).length){const nm=(STUN[v.t.name]||v.t.name+" students").toUpperCase(),w=Math.min(40,nm.length*1.75+4),hc9=1.95,uv=K.put(Math.round(w*26),Math.round(hc9*26),(c,W,H9)=>{c.fillStyle=x1;c.fillRect(0,0,W,H9);c.strokeStyle=x2;c.lineWidth=3;c.strokeRect(4,4,W-8,H9-8);arFit(c,nm,W/2,H9*.54,W-26,H9*.72,in1);arDim(c,W,H9,lk*.5);}),y=yb+2.12;Object.entries(ST).forEach(([k,n])=>{if(n<5)return;if(k==="E")hang(X1-.14,y,25,w,hc9,"E",uv);else if(k==="W")hang(X0+.14,y,25,w,hc9,"W",uv);else (P.sx&&P.sx[k]?[-.78]:[-1,1]).forEach(e=>hang(47+e*36,y,k==="N"?Z0+.14:63.86,w*.8,hc9,k,uv));});}
@@ -46,7 +46,7 @@ r('  if(g.arT)try{g.gl.deleteTexture(g.arT);}catch(e){}','''  /* a cloth on the 
 # deep single decks flatten out a little as they climb
 r('(i>9?(i-9)*(i-9)*.012*P.r1:0)','(i>9?(i-9)*(i-9)*.012*Math.min(1,18/P.lo)*P.r1:0)');r('(l>9?(l-9)*(l-9)*.012*P.r1:0)','(l>9?(l-9)*(l-9)*.012*Math.min(1,18/P.lo)*P.r1:0)')
 # open corners get a drape in school colors instead of a black hole
-r(' part(false);\n',''' if(!P.box&&hq)ring.forEach(s=>{const k=s.side;if(k.length!==2||SD[k].length||k[0]==="S")return;const a=PT(s.a,5,0),b=PT(s.b,5,0),l=Math.hypot(a[0]-b[0],a[2]-b[2]),y=Math.min(H-6,yb+Math.max(18,topY*.42));Q([a[0],yb,a[2]],[b[0],yb,b[2]],[b[0],y,b[2]],[a[0],y,a[2]],[...(neu?[.05,.06,.085]:hc.map(x=>x*.30+.02)).map(x=>x*(.55+LT*.6)),4],[[0,0],[l,0],[l,1],[0,1]]);});
+r(' part(false);\n',''' if(!P.box&&hq)ring.forEach(s=>{const k=s.side;if(k.length!==2||SD[k].length||k[0]==="S")return;const a=PT(s.a,24,0),b=PT(s.b,24,0),l=Math.hypot(a[0]-b[0],a[2]-b[2]),y=Math.min(H-6,yb+Math.max(18,topY*.42));Q([a[0],yb,a[2]],[b[0],yb,b[2]],[b[0],y,b[2]],[a[0],y,a[2]],[...(neu?[.05,.06,.085]:hc.map(x=>x*.30+.02)).map(x=>x*(.55+LT*.6)),4],[[0,0],[l,0],[l,1],[0,1]]);});
  part(false);
 ''')
 # ---- the people
