@@ -1,0 +1,70 @@
+import os
+P="/home/claude/fo/"+os.environ.get("HF","index_fo.html")
+s=open(P).read()
+def r(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:140]);s=s.replace(a,b)
+J=open("/home/claude/fo/polish.js").read()
+r("/* ============ the horn ============ */",J+"/* ============ the horn ============ */")
+# the tick and the feet
+r("hoTick(dt);if(A.state!=='live'&&b.pass)return;","hoTick(dt);mtTick(dt);if(ARC!==A||A.state!=='live'&&(b.pass||A.state==='dead'))return;")
+r("function arcMvPhys(q,dt){const A=ARC;","function arcMvPhys(q,dt){const A=ARC;if((q.fy9||q.hs9||q.hs8>0||q.dv7||q.sv7)&&mtPhys(q,dt))return;")
+# 1. fancy passes
+r("/* looking one way, throwing it the other */","mtFancy(p,q,to,W,wl,wu);if(p.fy)return;\n /* looking one way, throwing it the other */")
+r("const f=b.pass.t/b.pass.dur,to=b.pass.to;","const f=b.pass.fyw?Math.max(0,(b.pass.t-b.pass.fyw)/(b.pass.dur-b.pass.fyw)):b.pass.t/b.pass.dur,to=b.pass.to;")
+r('if(S&&b.pass.k==="h"){S.mv=null;S.ov=null;}','if(S&&(b.pass.k==="h"||b.pass.fy)){S.mv=null;S.ov=null;}')
+r("b.pass.from.pas=.32;arcSfx('pass');","b.pass.from.pas=b.pass.fyw?b.pass.fyw+.26:.32;arcSfx('pass');")
+r("else if(q.pas>0&&q.ptg&&!q.dk&&!(q.fol>0))want=","else if(q.pas>0&&q.ptg&&!q.dk&&!(q.fol>0)&&!(q.fy9&&q.fy9.k==='btb'))want=")
+r("else if(b.pass){const s=b.pass,f=g.hp&&s.dur>.2?clamp((s.t-.10)/(s.dur-.10),0,1):","else if(b.pass&&b.pass.fyw&&b.pass.from.fy9&&b.pass.t<b.pass.fyw){const q9=b.pass.from;p=W(q9,mtPassAt(q9,g3Look2(q9).H));b.pass.hx=p.slice();snap=1;}\n else if(b.pass){const s=b.pass,w9=s.fyw||.10,f=g.hp&&s.dur>.2?clamp((s.t-w9)/(s.dur-w9),0,1):")
+r("else if(tiHas(q))tiPose(q,dt,H,o,sp);","else if(q.fy9&&q.fy9.t<q.fy9.T&&q.z<=0)mtPassPose(q,o,H,dt);else if(tiHas(q))tiPose(q,dt,H,o,sp);")
+# 2. hop step
+r("if(t<.20){A.fn9=0;arcPump(me);return;}","if(t<.20){A.fn9=0;if(mtTap(me))return;arcPump(me);return;}")
+r(" if(down){if(me.z>0)return;"," if(down&&A.ball.h===me&&A.state==='live'){if(me.hs9){me.hs9.q=1;return;}if(me.dv7)return;if(mtSet(me))return;}else if(down&&A.loose&&A.ball.free&&A.state==='live'&&!me.dv7&&mtDive(me,1))return;\n if(down){if(me.z>0)return;")
+r("function arcPump(q){","function arcPump(q){if(q.hs8>0)q.hs8=1.3;")
+r('if(q.z>.3)return "lay";if(bbIn(q.x,q.y,q.team))return "rvl";','if(q.lyF){const f=q.lyF;q.lyF=null;if(!bbIn(q.x,q.y,q.team))return f;}if(q.z>.3)return "lay";if(bbIn(q.x,q.y,q.team))return "rvl";')
+r("if(!HD&&!arcNeed3(1)&&lyCpuFlt(h,dt,d,con))return;","if(!HD&&!arcNeed3(1)&&mtHopCpu(h,dt,d,con))return;if(!HD&&!arcNeed3(1)&&lyCpuFlt(h,dt,d,con))return;")
+r(" if(h.ig){igCpu(h,dt,rimOf(1),"," if(h.dv7){arcSteer(h,0,0);return;}if(h.hs9||h.hs8>0){mtHopCpu(h,dt,hoR(h),arcContest(h));return;}\n if(h.ig){igCpu(h,dt,rimOf(1),")
+r("const w=q.ttT>0||q.ig?1:0;q.ttW=","const w=q.ttT>0||q.ig||q.hs8>0?1:0;q.ttW=")
+r("if(tt>.02&&q.ig){o.ik=","if(tt>.02&&(q.ig||q.hs8>0)){o.ik=")
+r('  if(q.dk&&q.dk.lay&&!q.dk.pl){o.mode="lay";','  if(mtOn(q))mtPose(q,o,H,has);\n  else if(q.dk&&q.dk.lay&&!q.dk.pl){o.mode="lay";')
+r('else if(o.mode==="fall"){dkFloor(st,q,o,P);}','else if(o.mode==="fall"){dkFloor(st,q,o,P);}\n else if(o.mode==="mvz"){mtBody(st,q,o,P);}')
+r('  if(o.mode==="loco"&&tiHas(q)){q.hpb=tiBp(q);q.hbl=9;}','  if(o.mode==="mvz"&&has){q.hpb=hpHold(q.hp);q.hbl=9;}else if(o.mode==="loco"&&tiHas(q)){q.hpb=tiBp(q);q.hbl=9;}')
+r("else if((q.tiW=tiWant(q,sp))!==null)want=q.tiW;","else if(q.dv7)want=q.dv7.a;else if((q.tiW=tiWant(q,sp))!==null)want=q.tiW;")
+r("  if(A.pass&&0)","",0)
+# 3. contact
+r("if(A.gl&&A.gl.hp){if(!lob){dcRoll(q,A.ball.shot,kind);dtRoll(q,A.ball.shot);}dcTell(q,cn9,A.ball.shot);}","if(A.gl&&A.gl.hp){if(!lob){dcRoll(q,A.ball.shot,kind);dtRoll(q,A.ball.shot);}dcTell(q,cn9,A.ball.shot);if(A.ball.shot&&A.ball.shot.fnp&&!A.ball.shot.blk)mtContact(q,A.ball.shot,eS);}")
+r("made:R()<clamp(foul?p*.62:p,.03,.97)","made:R()<clamp(foul?p*mtAnd(q,fD,kind):p,.03,.97)")
+r("k.a=P.a1;if(t<P.T){const a=t-P.tg,h9=q.hit9","mtJolt(q,k,dt);k.a=P.a1;if(t<P.T){const a=t-P.tg,h9=q.hit9")
+r("if(t<P.tg){const w=t/P.tg;q.z=0;q.ap=\"g\";","if(t<P.tg){mtJolt(q,k,dt);const w=t/P.tg;q.z=0;q.ap=\"g\";")
+r('k.lt=u;if(!k.ld){k.ld=1;arcSfx("body",.18);}','k.lt=u;if(!k.ld){k.ld=1;arcSfx("body",.18);mtLand(q,k);}')
+r("if(g>=L){q.hit9=null;q.dk=null;q.pz=0;q.vx=P.vx*.45;q.vy=P.vy*.45;}","if(g>=(q.fall7?.05:L)){q.hit9=null;q.dk=null;q.pz=0;q.vx=P.vx*.45;q.vy=P.vy*.45;if(q.fall7){q.fall7=0;q.kd9={t:.05};q.vx=P.vx*.7;q.vy=P.vy*.7;q.stuck=Math.max(q.stuck||0,1.2);}}")
+r("if(t<pl.T){dkPut(P,dkCurve(K,pl.z0?.25+.75*(t-pl.tg)/pl.ta:(t-pl.tg)/pl.ta),s,{...sh});","if(t<pl.T){dkPut(P,mtCrunch(q,k,dkCurve(K,pl.z0?.25+.75*(t-pl.tg)/pl.ta:(t-pl.tg)/pl.ta)),s,{...sh});")
+r("dn=v>2?dkS((t-P.rt-.16)/.30):0,X={B};","dn=v>2?dkS((t-P.rt-.16)/.30):0,X={B};mtTuck(q,k,X,H);if(X.B!==B)for(let i=0;i<3;i++)B[i]=X.B[i];")
+r('ty==="power"?[rim-ux*1.45+rx*hd*.9,25-uy*1.45+ry*hd*.9]','ty==="power"||ty==="bump"?[rim-ux*1.45+rx*hd*.9,25-uy*1.45+ry*hd*.9]')
+r("power:[[1.32,[.04*s,.84*H,.55*s]],[1.70,[.16*s,1.07*H,.50*s]]],","power:[[1.32,[.04*s,.84*H,.55*s]],[1.70,[.16*s,1.07*H,.50*s]]],bump:[[1.34,[.30*s,.70*H,.46*s]],[1.58,[.34*s,.86*H,.44*s]],[1.80,[.30*s,1.06*H,.60*s]]],")
+r(' if(big&&con<4&&R()<.55)return "power";',' if(mtBumpPick(q,d,con,W))return "bump";\n if(big&&con<4&&R()<.55)return "power";')
+# 4. loose balls and saves
+r("function arcGrab(){const A=ARC,b=A.ball,L=A.loose,rim=rimOf(A.off),me=A.P[A.ctrl];","function arcGrab(){const A=ARC,b=A.ball,L=A.loose,rim=rimOf(A.off),me=A.P[A.ctrl];if(L){const z=mtReach();if(z===1)return null;if(z)return z;}")
+r('function arcB(){if(ARC&&ARC.ft){arcFtSkip();return;}const A=ARC;if(!A||A.paused)return;const me=A.P[A.ctrl];if(!me)return;','function arcB(){if(ARC&&ARC.ft){arcFtSkip();return;}const A=ARC;if(!A||A.paused)return;const me=A.P[A.ctrl];if(!me)return;if(A.loose&&A.ball.free&&A.state==="live"){if(!me.dv7)mtDive(me,1);return;}')
+r("function arcCallScreen(h,dir,quiet){if(!quiet&&ARC.pl)arcPlEnd();","function arcCallScreen(h,dir,quiet){if(!quiet&&ARC.pl)arcPlEnd();if(ARC.pin)mtPinEnd();")
+r("function arcCallOop(){if(ARC&&ARC.ft){return;}const A=ARC;","function arcCallOop(){if(ARC&&ARC.ft){return;}const A=ARC;if(A&&A.pin&&A.off===0)mtPinEnd();")
+# 5. hands
+r("*(ps.trp?1.5:1)*(ps.inb?.6:1)*agV(z.team,","*(ps.trp?1.5:1)*(ps.inb?.6:1)*mtDef(z,ps)*agV(z.team,")
+r("  }if(A.ft&&A.ft.q===q&&!o.ftl)o.ftb=has?30:9;","  }mtArms(q,o,dt,H,sp,has,off,live);if(A.ft&&A.ft.q===q&&!o.ftl)o.ftb=has?30:9;")
+# 6. curls and fades
+r("if(hoDhoMove(q,spd))return;","if(hoDhoMove(q,spd))return;if(q.of7&&mtOffMove(q,spd))return;if(A.pin&&mtPinMove(q,spd))return;")
+r("if(hoFind(h,dt))return;","if(hoFind(h,dt))return;if(mtLook(h,dt))return;if(h.cu7&&mtCatch(h,dt,d,con))return;")
+r('else if(step)ty="step";else if(sp>6.5)ty=','else if(step)ty="step";else if(mtJm(q)&&d>6)ty=mtJm(q);else if(sp>6.5)ty=')
+r(' else if(ty==="step"){J.va=[-ux*3.2,-uy*3.2];}',' else if(ty==="step"){J.va=[-ux*3.2,-uy*3.2];}\n else if(ty==="curl"){const sg=lt>0?1:-1;J.va=[q.vx*.10+ux*1.4+rx*sg*1.0,q.vy*.10+uy*1.4+ry*sg*1.0];J.sg=sg;}\n else if(ty==="flare"){const sg=Math.abs(lt)>1?(lt>0?1:-1):q.sd||1;J.va=[q.vx*.16+(-ux*.7+rx*sg)*2.5,q.vy*.16+(-uy*.7+ry*sg)*2.5];J.sg=sg;}')
+r('m=J.ty==="side"&&J.sg<0;','m=(J.ty==="side"||J.ty==="curl"||J.ty==="flare")&&J.sg<0;')
+r("(Math.max(e,.72)+post)*(1-r)-r*.75-.04+arcZPass(h,q)}","(Math.max(e,.72)+post)*(1-r)-r*.75-.04+arcZPass(h,q)+(q.of7&&q.of7.a>.2&&con>2.8?.09:0)}")
+# what the OPEN tag covers: also the shooter fading off a screen
+r("if(q.team||q===me||!(q.fr9>.10)||arcLaneRisk(","if(q.team||q===me||!(q.fr9>.10||q.of7&&q.of7.k==='fade'&&q.of7.a>.25&&arcContest(q)>6)||arcLaneRisk(")
+# shot mix after the new screens
+r('return (({spc:.17,run:.06,mot:-.03,post:-.20,slow:-.05})[sy]||0)','return (({spc:.135,run:.02,mot:-.07,post:-.23,slow:-.09})[sy]||0)')
+r("const CPK={three:.90,mid:.86,lay:.90,dunk:.96};","const CPK={three:.88,mid:.86,lay:.95,dunk:.97};")
+# the help screen
+r('[n("shoot"),"Shoot, tap to pump fake"]','[n("shoot"),"Shoot. Tap it standing to pump fake, tap it on the drive to hop step"]')
+r('"Tip it back in"]','"Tip it back in"],[n("shoot")+" with the ball loose","Dive for it"]')
+r('[n("steal"),"Steal"]','[n("steal"),"Steal. With the ball loose, dive for it"]')
+open(P,"w").write(s);print("polish ok",len(s))
