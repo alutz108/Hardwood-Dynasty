@@ -20,6 +20,7 @@ async def main():
         await pg.click('[data-v="t-have"]');await pg.wait_for_timeout(500);await pg.screenshot(path=D+"l5.png")
         async with pg.expect_download() as dl:await pg.click('[data-act="lg"][data-v="csv"]')
         await (await dl.value).save_as(D+"rep.csv")
+        print("drop",await pg.evaluate("""async()=>{await lgDel('Maryland');await lgDel('Duke');lgShow();const a=lgN(),d=new DataTransfer(),s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9"><circle cx="4" cy="4" r="4" fill="#123"/></svg>';['Maryland Terrapins.svg','duke.svg'].forEach(n=>d.items.add(new File([s],n,{type:'image/svg+xml'})));document.dispatchEvent(new DragEvent('dragover',{dataTransfer:d,bubbles:true,cancelable:true}));const on=document.getElementById('lgDrop').classList.contains('on');document.getElementById('lgDrop').dispatchEvent(new DragEvent('drop',{dataTransfer:d,bubbles:true,cancelable:true}));await new Promise(r=>setTimeout(r,1500));return [a,on,lgN(),LG.rep.add.join()]}"""))
         # close, look around, reload
         await pg.evaluate("()=>{UI.modal=null;UI.tab='rank';render();}");await pg.wait_for_timeout(500);await pg.screenshot(path=D+"l6.png")
         print("kinds",await pg.evaluate("async()=>{const im=await lgImg(LG.m.Maryland.b),c=lgCv(512,512),x=c.getContext('2d');x.drawImage(im,0,0);const a=x.getImageData(0,0,1,1).data[3];return [im.naturalWidth,im.naturalHeight,'corner alpha '+a]}"))
