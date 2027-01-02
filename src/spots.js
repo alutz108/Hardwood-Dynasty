@@ -1,5 +1,5 @@
 /* ============ where each league's mark goes on a home floor ============
- From the leagues' own brand guides, the schools' own floor announcements, and drawings of 350 real floors.
+ From the leagues' own brand guides, the schools' own floor announcements, and drawings of about 340 real floors.
  key  = both lanes, just under the foul line, reads the right way up for the shooter
  kcam = both lanes, reads the right way up for the TV camera
  arc  = beside the lane, between it and the three-point line, for the TV camera
