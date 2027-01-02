@@ -1,0 +1,229 @@
+# School = slot|spec ; slot|spec.  slots: h home, a away, c classic, r throwback, x alternate, y second alternate, z third alternate. "auto" = the school's second color. nm = what it's called
+# ---- big leagues: what was missing, and schools that really have more than one
+Michigan = c|nm:Maize b:2 nc:1 ol:w ar:3 sd:1 A:1 B:w vn:0 ; x|nm:Retro_White b:w nc:1 ol:0 f:b n:b wd:MICHIGAN sd:3 A:1 B:2 tr:1 t2:2 vn:0 hm:2 hX:1 hY:2
+Indiana = x|nm:Red_Camo b:1 pt:camo pA:7D0A0C nc:w ol:0 wd:INDIANA tr:w sd:0 sp:0
+Iowa = c|b:w nc:k ol:1 f:b n:b wd:HAWKEYES pt:pin pA:1 hm:0 ; x|nm:Gold b:1 f:y ar:2 wd:Iowa nc:k ol:0 tr:k t2:1 sd:2 A:k B:w hm:0
+Penn State = x|nm:Pink_and_Black b:k nc:E9A0B9 ol:0 f:b n:b wd:PENN_STATE A:E9A0B9 B:w tr:E9A0B9 sd:3
+UCLA = x|nm:Gold b:2 nc:1 ol:w wd:UCLA A:1 B:w tr:1 t2:w ss:0
+Wisconsin = x|nm:By_the_Players b:k nc:w ol:1 wd:BADGERS tr:1 db:1 hm:2 hX:1 hY:1
+Auburn = h|nc:1 ol:2 wd:AUBURN ; a|nc:2 ol:w wd:AUBURN A:2 B:w sX:2 sY:w ; c|b:w f:y ar:2 wd:Auburn nc:1 ol:2 sd:3 A:1 B:2 ss:0 ; x|nm:Orange b:2 nc:1 ol:w wd:TIGERS A:1 B:w tr:1 ss:0
+Vanderbilt = c|b:w f:b n:b ar:1 nc:k ol:1 wd:VANDERBILT sd:3 A:k B:1 tr:k t2:1 ; x|nm:Gold b:1 nc:k ol:w wd:COMMODORES A:k B:w tr:k hX:k hY:w
+Villanova = x|b:k nc:w ol:7FB2E5 wd:VILLANOVA A:7FB2E5 B:w tr:7FB2E5 vn:0 ; c|nm:Light_Blue b:7FB2E5 nc:w ol:1 f:b n:b ar:1 wd:WILDCATS sd:3 A:1 B:w vn:0
+Houston = y|nm:Houston_Blue b:9CCBEA f:y ar:2 wd:Houston nc:w ol:1 tr:1 t2:w sd:0 sp:0
+Colorado = y|nm:Golden_Buffs b:w nc:1 ol:k wd:BUFFS A:1 B:k tr:1 t2:k ; x|nm:Silver b:B4B8BC nc:k ol:w wd:BUFFS A:k B:w tr:k t2:w
+Mississippi State = y|nm:Gray_Script b:A7ADB0 f:y ar:2 wd:State nc:1 ol:w db:0 tr:1 t2:w sd:0 hm:2 hX:1 hY:1
+Duke = y|nm:Blueprint b:1 nc:w ol:k A:k B:k C:k sd:5 sp:5 tr:k t2:w wd:DUKE
+Ohio State = y|nm:Anthracite b:3B3F45 nc:w ol:1 A:1 B:w tr:1 t2:w vn:0
+Purdue = y|nm:White_Script b:w f:y ar:2 wd:Purdue nc:k ol:1 tr:k t2:1 A:k B:1 vn:0 ; x|nm:Black_Script b:k f:y ar:2 wd:Purdue nc:1 ol:w tr:1 A:1 B:w vn:0
+Georgetown = y|b:k nc:w ol:A9ADB0 wd:GEORGETOWN A:A9ADB0 B:w tr:A9ADB0 t2:w
+St. John's = y|nm:Gray b:A7ADB0 nc:1 ol:w A:1 B:14264B tr:1 t2:14264B vn:0
+Marquette = y|b:k nc:2 ol:w A:2 B:w tr:2 t2:w vn:0
+Michigan State = y|nm:Black_Camo b:15191C pt:camo pA:2C3A33 nc:w ol:1 wd:SPARTANS sd:0 sp:0 tr:1
+Gonzaga = y|nm:Turquoise b:00A6B4 nc:w ol:1 wd:ZAGS wc:w wo:1 A:1 B:w tr:1 t2:w vn:0
+Kentucky = y|nm:Gray b:A7ADB0 nc:1 ol:w A:1 B:w tr:1 t2:w
+Nebraska = y|b:k f:y ar:2 wd:Huskers nc:F4EBD0 ol:0 tr:1 t2:F4EBD0 hm:2 hX:1 hY:F4EBD0
+Texas A&M = y|nm:Gray b:A7A9AC nc:1 ol:w wd:AGGIES A:1 B:w tr:1 t2:w hX:1 hY:w
+Arizona State = x|b:k nc:2 ol:0 wc:1 wo:2 st:1 wd:ARIZONA_STATE sd:28 A:1 B:2 tr:1 t2:2
+Kansas = r|nm:Powder_Blue b:A6CBE8 pt:pin pA:1 nc:1 ol:w f:b wd:KANSAS tr:1 t2:w sd:0 nb:1
+Oregon = x|nm:Black b:k nc:2 ol:0 wd:DUCKS A:2 B:1 tr:2
+North Carolina = x|nm:Navy b:2 nc:w ol:1 A:1 B:2 C:w tr:1 t2:w
+Virginia = x|nm:Orange b:2 nc:w ol:1 tr:1 t2:w A:1 B:w
+Florida State = x|nm:Turquoise b:29B5B3 nc:1 ol:2 A:1 B:F4EBD0 tr:1 t2:F4EBD0
+Texas = y|nm:Gray b:A7A9AC nc:1 ol:w tr:1 t2:w
+Louisville = y|nm:Gray b:A7ADB0 nc:1 ol:k wd:CARDS A:1 B:k tr:k
+# ---- Big East
+Butler = x|nm:Gray b:A7ADB0 nc:1 ol:w wd:BULLDOGS tr:1 ; y|b:k nc:w ol:0 wd:BUTLER A:A7ADB0 B:w tr:A7ADB0
+Creighton = x|nm:Navy_Script b:0A2240 f:y ar:2 wd:Bluejays nc:w ol:1 A:1 B:w tr:1 t2:w ; y|nm:Gray b:A7ADB0 nc:1 ol:w wd:CREIGHTON tr:1
+DePaul = x|b:k nc:w ol:1 wd:DEPAUL A:1 B:2 tr:1 t2:2 ; y|nm:Red b:2 nc:w ol:1 wd:BLUE_DEMONS A:1 B:w tr:1 t2:w ; c|b:w f:y ar:2 n:b wd:DePaul nc:1 ol:2 sd:3 A:1 B:2
+Providence = x|nm:Gray b:A7ADB0 nc:k ol:w wd:FRIARS A:k B:w tr:k
+Seton Hall = x|nm:Gray b:A7ADB0 nc:1 ol:w wd:PIRATES A:1 B:w tr:1 ; y|nm:Night_Mode b:k nc:w ol:1 wd:SETON_HALL A:1 B:w tr:1
+Xavier = x|b:k nc:w ol:2 wd:XAVIER A:2 B:w tr:2 ; y|nm:Light_Gray b:D3D6D8 nc:1 ol:w wd:MUSKETEERS A:1 B:w tr:1
+# ---- Pac-12, Mountain West
+Boise State = c|nm:Orange b:2 nc:1 ol:w f:b n:b ar:1 wd:BOISE_STATE ; x|b:k nc:w ol:1 wd:BRONCOS A:1 B:2 tr:1 t2:2
+Colorado State = x|nm:State_Pride b:w nc:12409B ol:BF0A30 st:1 ar:0 wd:COLORADO_STATE A:12409B B:BF0A30 tr:12409B t2:F2C230 ; y|nm:Aggie_Orange b:F47B20 nc:1 ol:w wd:AGGIES A:1 B:w tr:1 t2:w
+Fresno State = x|nm:Gray_Script b:A7ADB0 f:y ar:2 wd:Bulldogs nc:1 ol:w A:1 B:2 tr:1 t2:2
+Oregon State = x|nm:Gray b:A7ADB0 nc:1 ol:k wd:OREGON_STATE A:k B:1 tr:k
+San Diego State = x|nm:Turquoise b:00A3AD nc:w ol:1 wd:SAN_DIEGO_STATE A:1 B:w tr:1 t2:w
+Utah State = x|nm:Gray b:A7ADB0 nc:1 ol:w wd:N A:1 B:w tr:1
+Washington State = x|nm:Gray b:5E6A71 nc:w ol:1 wd:N A:1 B:w tr:1 ; y|b:k nc:w ol:1 wd:S A:1 B:w tr:1
+Grand Canyon = x|b:k nc:w ol:1 wd:LOPES A:1 B:w tr:1 ; y|nm:Gray b:A7ADB0 nc:1 ol:w wd:S A:1 B:w tr:1
+Hawaii = x|b:k nc:w ol:1 wd:WARRIORS A:1 B:w tr:1
+Nevada = x|nm:Sky_Blue b:86BDE4 nc:1 ol:w A:1 B:w tr:1 ; y|nm:Gray_Script b:A7ADB0 f:y ar:2 wd:Pack nc:1 ol:w A:1 B:w tr:1
+New Mexico = c|nm:Turquoise b:00A7B5 nc:w ol:1 f:b n:b wd:LOBOS sd:19 A:1 B:w tr:1 ; x|nm:Silver b:B8BCC0 nc:1 ol:w wd:NEW_MEXICO A:1 B:w tr:1
+UNLV = x|b:k nc:1 ol:w wd:REBELS A:1 B:w tr:1 ; y|nm:Gray b:9A9DA0 nc:1 ol:w wd:UNLV A:1 B:k tr:1
+UTEP = x|nm:Navy b:2 nc:1 ol:w wd:MINERS A:1 B:w tr:1
+Wyoming = c|nm:Gold b:2 nc:1 ol:w f:b n:b ar:1 ; x|nm:Gray b:A7ADB0 nc:1 ol:2 wd:COWBOYS A:1 B:2 tr:1
+Air Force = x|b:k nc:w ol:1 wd:FALCONS A:1 B:A7A9AC tr:1
+# ---- American
+Memphis = x|b:k nc:w ol:1 wd:MEMPHIS A:1 B:w tr:1
+North Texas = x|b:k nc:1 ol:w wd:N A:1 B:w tr:1
+South Florida = x|auto ; y|b:k nc:2 ol:0 wd:N A:1 B:2 tr:1
+Temple = x|b:k nc:w ol:1 wd:OWLS A:1 B:w tr:1
+Tulane = x|nm:Light_Blue b:2 nc:w ol:1 wd:N A:1 B:w tr:1
+Tulsa = x|b:k nc:w ol:1 wd:S A:1 B:2 tr:1 ; y|auto
+Wichita State = x|nm:Gray b:A7ADB0 nc:k ol:1 wd:SHOCKERS A:k B:1 tr:k
+UTSA = x|auto ; y|b:k nc:2 ol:w wd:S A:2 B:w tr:2
+Charlotte = x|auto ; y|b:k nc:w ol:1 wd:N A:1 B:2 tr:1
+Louisiana Tech = x|auto ; y|nm:Gray b:A7ADB0 nc:1 ol:w wd:S A:1 B:2 tr:1
+# ---- Atlantic 10
+Dayton = c|b:F4EBD0 nc:1 ol:0 f:b n:b ar:1 sd:3 A:1 B:2 ; x|nm:Chapel_Blue b:8DBCE6 f:y ar:2 wd:Flyers nc:w ol:2 A:2 B:w tr:2 t2:w ; y|nm:Stealth_Black b:k nc:w ol:1 wd:DAYTON A:1 B:2 tr:1 t2:2
+VCU = c|nm:Gold b:2 nc:k ol:w f:b n:b ar:1 A:k B:w tr:k ; x|nm:Gray b:A7ADB0 nc:k ol:2 wd:RAMS A:k B:2 tr:k
+Davidson = x|b:k nc:1 ol:w wd:S A:1 B:w tr:1
+Loyola Chicago = x|b:k nc:2 ol:0 wd:LOYOLA A:1 B:2 tr:2
+Saint Louis = x|nm:Gray b:A7ADB0 nc:1 ol:w wd:BILLIKENS A:1 B:w tr:1
+Saint Joseph's = x|b:k nc:w ol:1 wd:HAWKS A:1 B:w tr:1
+St. Bonaventure = x|b:k nc:w ol:1 wd:N A:1 B:w tr:1
+Fordham = x|b:k nc:w ol:1 wd:RAMS A:1 B:w tr:1
+Rhode Island = h|nc:1 ol:2 A:1 B:2 ; x|nm:Navy b:2 nc:1 ol:w wd:RHODY A:1 B:w tr:1
+UMass = x|b:k nc:w ol:1 wd:N A:1 B:w tr:1
+# ---- West Coast
+Saint Mary's = x|nm:Red b:2 nc:w ol:1 wd:GAELS A:1 B:w tr:1
+Loyola Marymount = x|nm:Crimson b:2 nc:w ol:1 wd:LIONS A:1 B:w tr:1 t2:w
+Pepperdine = x|nm:Orange_Script b:2 f:y ar:2 wd:Pepperdine nc:1 ol:w A:1 B:w tr:1
+Portland = x|b:k nc:w ol:1 wd:PILOTS A:1 B:w tr:1 ; y|nm:Anthracite b:3B3F45 nc:w ol:1 A:1 B:w tr:1
+Santa Clara = x|nm:Gray b:A7ADB0 nc:1 ol:w wd:N A:1 B:w tr:1
+Seattle U = x|b:k nc:w ol:1 wd:N A:1 B:w tr:1
+Denver = x|nm:Light_Gray b:CDD1D4 nc:1 ol:w wd:N A:1 B:2 tr:1 ; y|auto
+# ---- Missouri Valley
+Bradley = x|nm:White_Script b:w f:y ar:2 wd:Bradley nc:1 ol:0 db:1 tr:1 sd:0 sp:0 hm:2 hX:1 hY:1 ; y|nm:Red_Script b:1 f:y ar:2 wd:Bradley nc:w ol:0 db:1 tr:w sd:0 sp:0 hm:2 hX:w hY:w
+Drake = x|nm:Hometown b:w f:y ar:2 wd:Drake nc:1 ol:0 tr:1 sd:0 sp:0 hm:1 hX:1 ; y|nm:Gray b:A7ADB0 nc:1 ol:w wd:BULLDOGS tr:1
+Belmont = x|b:k nc:w ol:2 wd:BRUINS A:2 B:w tr:2
+Murray State = x|nm:Gray b:A7ADB0 nc:1 ol:w wd:RACERS A:1 B:2 tr:1
+Indiana State = c|nm:Light_Blue b:7FB2E5 nc:w ol:1 wd:INDIANA_STATE sd:3 A:1 B:w ; x|nm:Gray b:A7ADB0 nc:1 ol:w wd:SYCAMORES A:1 B:w tr:1
+Illinois State = x|b:k nc:w ol:1 wd:N A:1 B:w tr:1
+Southern Illinois = x|b:k nc:w ol:1 wd:SALUKIS A:1 B:w tr:1
+UIC = x|b:k nc:2 ol:w wd:UIC A:2 B:w tr:2 ; y|auto
+Valparaiso = x|auto ; y|nm:Dark_Gray b:3B3F45 nc:2 ol:0 wd:S A:2 B:1 tr:2
+# ---- Horizon
+Cleveland State = x|b:k nc:w ol:1 wd:N A:1 B:w tr:1
+Green Bay = x|b:k nc:w ol:1 wd:N A:1 B:w tr:1
+Oakland = x|nm:Gray b:A7ADB0 nc:k ol:2 wd:S A:k B:2 tr:k
+Youngstown State = x|b:k nc:1 ol:w wd:N A:1 B:w tr:1
+Northern Illinois = x|b:k nc:1 ol:w wd:N A:1 B:w tr:1
+# ---- MAC
+Ball State = x|b:k nc:1 ol:w wd:N A:1 B:w tr:1
+Buffalo = x|b:k nc:w ol:1 wd:N A:1 B:w tr:1
+Eastern Michigan = x|b:k nc:w ol:1 wd:EMU A:1 B:w tr:1
+Kent State = x|nm:Black_Script b:k f:y ar:2 wd:Flashes nc:2 ol:w A:2 B:1 tr:2 ; y|auto
+Miami (OH) = x|b:k nc:1 ol:w wd:MIAMI A:1 B:w tr:1
+Ohio = x|b:k nc:w ol:1 wd:N A:1 B:w tr:1
+Toledo = x|auto ; y|b:k nc:2 ol:w wd:N A:2 B:1 tr:2
+# ---- Conference USA
+FIU = x|nm:Vice_U b:1FB9C4 nc:w ol:F0569B A:F0569B B:w tr:F0569B t2:w ; y|auto
+Jacksonville State = x|b:k nc:1 ol:w wd:N A:1 B:w tr:1
+Kennesaw State = h|nc:k ol:1 A:k B:1 tr:k t2:1 ; x|b:k nc:1 ol:w wd:N A:1 B:w tr:1 ; y|nm:Gray b:A7ADB0 nc:k ol:1 wd:N A:k B:1 tr:k
+Liberty = x|auto ; y|b:k nc:w ol:2 wd:S A:2 B:w tr:2
+Middle Tennessee = x|nm:Gray b:A7ADB0 nc:1 ol:w wd:N A:1 B:w tr:1
+Missouri State = x|b:k nc:w ol:1 wd:N A:1 B:w tr:1
+New Mexico State = x|b:k nc:w ol:1 wd:N A:1 B:w tr:1
+Western Kentucky = x|b:k nc:1 ol:w wd:N A:1 B:w tr:1 ; y|nm:Gray b:A7ADB0 nc:1 ol:w wd:WKU A:1 B:w tr:1
+# ---- Sun Belt
+App State = x|nm:Gold_Script b:2 f:y ar:2 wd:App_State nc:k ol:w A:k B:w tr:k
+Arkansas State = x|b:k nc:1 ol:w wd:N A:1 B:w tr:1
+Georgia Southern = x|nm:Gold b:B3A369 nc:1 ol:w wd:N A:1 B:w tr:1
+Georgia State = x|b:k nc:w ol:1 wd:N A:1 B:w tr:1
+James Madison = x|auto ; y|b:k nc:w ol:1 wd:N A:1 B:2 tr:1
+Louisiana = x|b:k nc:1 ol:w wd:S A:1 B:w tr:1
+Marshall = x|b:k nc:1 ol:w wd:S A:1 B:w tr:1
+Old Dominion = x|nm:Light_Blue b:92C1E9 nc:1 ol:w wd:N A:1 B:w tr:1 ; y|auto
+South Alabama = x|nm:Red b:2 nc:w ol:1 wd:S A:1 B:w tr:1
+Southern Miss = x|b:k nc:1 ol:w wd:S A:1 B:w tr:1 ; y|nm:Southern_Script b:w f:y ar:2 wd:Southern nc:k ol:1 A:k B:1 tr:k t2:1
+Troy = x|b:k nc:w ol:1 wd:N A:1 B:w tr:1
+# ---- CAA
+Charleston = x|auto ; y|b:k nc:2 ol:0 wd:N A:1 B:2 tr:2
+Hampton = x|b:k nc:w ol:1 wd:N A:1 B:w tr:1
+Monmouth = x|nm:Gray b:A7ADB0 nc:1 ol:w wd:N A:1 B:w tr:1
+Stony Brook = x|b:k nc:w ol:1 wd:N A:1 B:w tr:1
+Towson = x|nm:Gray b:A7ADB0 nc:k ol:1 wd:TIGERS A:k B:1 tr:k
+# ---- America East
+Albany = x|auto ; y|b:k nc:2 ol:0 wd:UALBANY A:1 B:2 tr:2
+Binghamton = x|b:k nc:w ol:1 wd:N A:1 B:w tr:1
+Maine = x|nm:Light_Blue b:A9D0F0 nc:1 ol:w wd:N A:1 B:w tr:1
+New Hampshire = x|nm:Gray b:A7ADB0 nc:1 ol:w wd:N A:1 B:w tr:1
+NJIT = x|nm:Navy b:0A2A5E nc:w ol:1 wd:N A:1 B:w tr:1
+UMBC = x|nm:Gray b:A7ADB0 nc:k ol:2 wd:RETRIEVERS A:k B:2 tr:k
+# ---- ASUN, UAC
+Austin Peay = x|b:k nc:1 ol:w wd:N A:1 B:w tr:1 ; y|nm:Camo b:6E7452 pt:camo pA:464C34 nc:w ol:k wd:GOVS sd:0 sp:0 tr:k
+Bellarmine = x|nm:Gray b:A7ADB0 nc:1 ol:w wd:N A:1 B:w tr:1
+Central Arkansas = x|nm:Gray b:A7ADB0 nc:1 ol:w wd:N A:1 B:w tr:1
+Eastern Kentucky = x|b:k nc:w ol:1 wd:N A:1 B:w tr:1 ; y|nm:Gray b:A7ADB0 nc:1 ol:w wd:EKU A:1 B:w tr:1
+Jacksonville = x|nm:Gray b:A7ADB0 nc:1 ol:w wd:N A:1 B:w tr:1
+North Florida = x|nm:Gray b:A7ADB0 nc:1 ol:w wd:N A:1 B:w tr:1
+Queens = x|nm:Gold b:B9975B nc:1 ol:w wd:N A:1 B:w tr:1
+Stetson = x|b:k nc:w ol:1 wd:N A:1 B:w tr:1
+Abilene Christian = x|b:k nc:w ol:1 wd:N A:1 B:w tr:1
+Tarleton State = x|b:k nc:w ol:1 wd:N A:1 B:w tr:1
+# ---- Big Sky
+Eastern Washington = x|b:k nc:w ol:1 wd:N A:1 B:w tr:1
+Montana = x|auto ; y|nm:Copper b:B5622D nc:w ol:0 wd:GRIZ A:w B:5A3014 tr:w
+Montana State = x|auto ; y|nm:Silver b:B8BCC0 nc:1 ol:w wd:N A:1 B:2 tr:1
+Portland State = x|b:k nc:w ol:1 wd:N A:1 B:w tr:1
+Weber State = x|b:k nc:w ol:1 wd:N A:1 B:w tr:1
+Southern Utah = x|b:k nc:1 ol:w wd:SUU A:1 B:w tr:1
+Northern Arizona = x|auto ; y|b:k nc:2 ol:w wd:LUMBERJACKS A:2 B:1 tr:2
+# ---- Big South
+Gardner-Webb = x|b:k nc:1 ol:w wd:S A:1 B:w tr:1 ; y|nm:Gray b:A7ADB0 nc:1 ol:k wd:N A:1 B:k tr:k
+High Point = x|b:k nc:w ol:1 wd:N A:1 B:w tr:1
+Presbyterian = x|nm:Gray b:A7ADB0 nc:1 ol:w wd:N A:2 B:1 tr:2
+Radford = x|nm:Blue b:1B3A7A nc:w ol:1 wd:S A:1 B:w tr:1 ; y|nm:Gray b:A7ADB0 nc:1 ol:w wd:N A:1 B:w tr:1
+UNC Asheville = x|b:k nc:w ol:1 wd:N A:1 B:w tr:1
+# ---- Big West
+Utah Valley = x|b:k nc:w ol:1 wd:N A:1 B:w tr:1
+# ---- Ivy
+Princeton = x|nm:Gray b:A7ADB0 nc:k ol:1 wd:PRINCETON A:k B:1 tr:k
+Penn = x|nm:Gray b:A7ADB0 nc:1 ol:2 wd:QUAKERS A:1 B:2 tr:1
+Harvard = x|b:k nc:w ol:1 A:1 B:w tr:1
+Yale = x|nm:Gray b:A7ADB0 nc:1 ol:w wd:YALE A:1 B:w tr:1
+Columbia = x|nm:Navy b:14284B nc:1 ol:w wd:N A:1 B:w tr:1
+Cornell = x|b:k nc:w ol:1 wd:BIG_RED A:1 B:w tr:1
+Dartmouth = x|b:k nc:w ol:1 wd:BIG_GREEN A:1 B:w tr:1
+# ---- Metro
+Canisius = x|nm:Gold_Script b:2 f:y ar:2 wd:Canisius nc:1 ol:w A:1 B:w tr:1 ; y|nm:Gray b:A7ADB0 nc:1 ol:2 wd:S A:1 B:2 tr:1
+Manhattan = x|b:k nc:w ol:1 wd:N A:1 B:w tr:1
+Marist = x|b:k nc:1 ol:w wd:S A:1 B:w tr:1
+Niagara = x|nm:Gray b:A7ADB0 nc:1 ol:w wd:S A:1 B:w tr:1
+Rider = x|b:k nc:w ol:1 wd:N A:1 B:w tr:1
+Saint Peter's = x|nm:Gray b:A7ADB0 nc:1 ol:w wd:N A:1 B:w tr:1
+Mount St. Mary's = x|nm:Gray b:A7ADB0 nc:1 ol:2 wd:MOUNT A:1 B:2 tr:1
+# ---- MEAC, SWAC
+Howard = x|b:k nc:w ol:2 wd:BISON A:2 B:w tr:2
+Maryland Eastern Shore = x|nm:Gray b:A7ADB0 nc:1 ol:w wd:N A:1 B:w tr:1
+Morgan State = x|b:k nc:1 ol:w wd:S A:1 B:2 tr:1
+Grambling State = x|nm:Red b:C8102E nc:2 ol:k wd:GRAMBLING A:2 B:k tr:k t2:2
+Florida A&M = x|b:k nc:1 ol:2 wd:FAMU A:1 B:2 tr:1
+Southern = x|nm:Columbia_Blue b:6CACE4 nc:2 ol:k wd:SOUTHERN A:2 B:w tr:2
+Alabama A&M = x|b:k nc:w ol:1 wd:N A:1 B:w tr:1
+Jackson State = x|nm:Gray b:A7ADB0 nc:1 ol:w wd:N A:1 B:w tr:1
+# ---- NEC
+Central Connecticut = x|b:k nc:w ol:1 wd:N A:1 B:w tr:1
+Chicago State = x|b:k nc:w ol:1 wd:CHI-STATE A:1 B:w tr:1 ; y|nm:Navy b:14284B nc:w ol:1 wd:N A:1 B:w tr:1
+LIU = h|nc:1 ol:k A:1 B:2 ; c|b:F4EBD0 nc:1 ol:k f:b n:b ar:1 sd:3 A:1 B:2 ; x|nm:Gold b:2 nc:k ol:w wd:N A:k B:1 tr:k ; y|nm:Gray b:A7ADB0 nc:k ol:1 wd:S A:1 B:2 tr:1
+Wagner = x|b:k nc:w ol:1 wd:N A:1 B:w tr:1
+Stonehill = x|nm:Gray b:A7ADB0 nc:1 ol:w wd:N A:1 B:w tr:1
+# ---- Ohio Valley
+Tennessee State = x|b:k nc:w ol:1 wd:N A:1 B:w tr:1
+# ---- Patriot
+Army = x|nm:Gold b:2 nc:k ol:w wd:ARMY A:k B:w tr:k ; y|nm:Camo b:767A5E pt:camo pA:4C5140 nc:w ol:k wd:ARMY sd:0 sp:0 tr:k
+Navy = c|nm:Gold b:2 nc:1 ol:w f:b wd:NAVY ; x|nm:Gray b:A7ADB0 nc:1 ol:2 wd:NAVY A:1 B:2 tr:1
+Loyola Maryland = x|b:k nc:w ol:1 wd:LOYOLA A:1 B:w tr:1
+Boston University = x|b:k nc:1 ol:w wd:TERRIERS A:1 B:w tr:1
+Colgate = x|b:k nc:w ol:1 wd:N A:1 B:w tr:1
+Holy Cross = x|b:k nc:w ol:1 wd:N A:1 B:w tr:1
+Lafayette = x|b:k nc:w ol:1 wd:N A:1 B:w tr:1
+Lehigh = x|nm:Gray b:A7ADB0 nc:1 ol:w wd:S A:1 B:w tr:1
+# ---- SoCon
+Furman = x|nm:Gray b:A7ADB0 nc:1 ol:w wd:N A:1 B:w tr:1
+UNC Greensboro = x|auto ; y|b:k nc:2 ol:w wd:N A:2 B:w tr:2
+The Citadel = x|nm:Navy b:2 nc:1 ol:w wd:N A:1 B:w tr:1
+# ---- Southland
+Lamar = x|b:k nc:1 ol:w wd:N A:1 B:w tr:1
+Stephen F. Austin = x|nm:Gray b:A7ADB0 nc:1 ol:w wd:N A:1 B:w tr:1
+Southeastern Louisiana = x|auto ; y|nm:Gray b:A7ADB0 nc:1 ol:2 wd:SLU A:1 B:2 tr:1
+Houston Christian = x|auto ; y|nm:Gray b:A7ADB0 nc:1 ol:2 wd:N A:1 B:2 tr:1
+# ---- Summit
+North Dakota = x|b:k nc:1 ol:w wd:N A:1 B:w tr:1
+Omaha = x|b:k nc:1 ol:w wd:OMAHA A:1 B:w tr:1 ; y|nm:Gray b:A7ADB0 nc:1 ol:k wd:N A:1 B:k tr:k
+Oral Roberts = x|nm:Turquoise b:00A3AD nc:w ol:1 wd:ORU A:1 B:2 tr:1 ; y|auto
+South Dakota = x|nm:Gray b:A7ADB0 nc:1 ol:w wd:COYOTES A:1 B:w tr:1
+St. Thomas = x|nm:Gray b:A7ADB0 nc:1 ol:w wd:TOMMIES A:1 B:w tr:1
+Idaho = h|nc:k ol:1 A:k B:1 tr:k t2:1 ; x|b:k nc:1 ol:w wd:N A:1 B:w tr:1
