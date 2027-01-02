@@ -8,7 +8,6 @@ i=s.index('cb=Z.cb||"lane";if(cb==="lane")[0,1].forEach(s=>{const lt=');j=s.inde
 assert old.count("\n")==1 and old.count("ctBadge")==2,old[:80]
 s=s[:i]+'lt9=lc?lum(lc)<.40:tone(lw)[2]<45;if(t.conf&&Z.cb!=="none")lgFloor(c,Z,t,k,px,py,{on:lc||(tone(lw)[2]<45?"5a3a20":null),ink:Z.lp||lt9?"ffffff":lum(t.c2)<.3?t.c2:"141519",pl:lc||"141519",wp,dkc});\n'+s[j:]
 r("function ctFloor(v,W0){",open("spots.js").read()+"function ctFloor(v,W0){")
-r("c.setLineDash([k*1.1,k*1.1]);c.beginPath();c.arc(px(X(19)),py(25),6*k,-Math.PI/2,Math.PI/2,!s);c.stroke();c.setLineDash([]);","c.save();lgGap(c,Z,t,k,px,py,s);c.setLineDash([k*1.1,k*1.1]);c.beginPath();c.arc(px(X(19)),py(25),6*k,-Math.PI/2,Math.PI/2,!s);c.stroke();c.setLineDash([]);c.restore();")
 # Cal's old spot was for its old league
 r("cn:Pete_Newell_Court cb:wing","cn:Pete_Newell_Court")
 # dark lines on a dark painted lane: the half circle under the basket is white
