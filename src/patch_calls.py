@@ -65,6 +65,11 @@ r('S0.rc?"GAME RECAP":S0.tour?"ARENA TOUR":"GAMEDAY"','S0.rc?"GAME RECAP":S0.tou
 r('br&&dead||k==="half"||C.end===1||k==="stu"||C.bu>0?1:0','br&&dead||k==="half"||k==="tvt"||C.end===1||k==="stu"||C.bu>0?1:0')
 r('(br&&dead||k==="half"||k==="storm"||k==="stu")?1:0','(br&&dead||k==="half"||k==="tvt"||k==="storm"||k==="stu")?1:0')
 r('{t:"Late game tips",v:arcTips()','tvtRow(),{t:"Late game tips",v:arcTips()')
+# the on and off switch, before the game and on the main menu too
+r('"A little shorter than standard."}</p>\n','"A little shorter than standard."}</p>\n ${m>=5?`<div class="sm muted" style="margin-top:8px">TV timeouts</div><div class="seg">${bt("tvt","on",tvtPref()!=="off","On")}${bt("tvt","off",tvtPref()==="off","Off")}</div><p class="sm">${tvtPref()==="off"?"No breaks but the ones you and the other coach call.":m>=20?"A break at the first whistle under 16, 12, 8 and 4.":"One break about halfway through each half. Your guys rest and you can make a call."}</p>`:""}\n')
+r('else if(el.dataset.k==="gsp")arcGspSet(v);','else if(el.dataset.k==="tvt"){UI.tvt9=v;lsSet("hdTvt",v);}else if(el.dataset.k==="gsp")arcGspSet(v);')
+r('arcGspSet(v);else arcFeelSet(v);qmMus();','arcGspSet(v);else if(k==="tvt"){UI.tvt9=v;lsSet("hdTvt",v);}else arcFeelSet(v);qmMus();')
+r('${row("Game speed",Object.keys(GSPD)','${row("TV timeouts",bt("tvt","on",tvtPref()!=="off","On")+bt("tvt","off",tvtPref()==="off","Off"))}${row("Game speed",Object.keys(GSPD)')
 css=""".v-aw{display:none}.tvb.tv-cl .v-aw.on,.tvb.tv-rw .v-aw.on{display:block;position:absolute;right:calc(100% + .5em);transform:translateY(-50%);font-weight:700;font-size:.56em;line-height:1.55;letter-spacing:.06em;padding:0 .55em;border-radius:.25em;background:rgba(10,15,28,.84);color:#fff;white-space:nowrap}.tvb.tv-rw .v-aw.on{right:auto;left:calc(100% + .5em)}
 """
 i=s.index("</style>",s.index(".scb-k{display:flex") if ".scb-k{display:flex" in s else s.index("html.cx .modal{align-items:center"));s=s[:i]+css+s[i:]
