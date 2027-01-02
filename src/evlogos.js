@@ -38,7 +38,7 @@ const lgMore=L=>L.flatMap(t=>!t?[]:t.ty&&t.l?[{name:lgEvK(t)||"-"},{name:t.cf?lg
 const lgHas=n=>n&&LG.on&&LG.m[n]&&LGM[n]&&!LGM[n].bad?LGM[n]:null;
 function lgFit(m,w,h){const a=m.bx[2]/m.bx[3];let H=h,W=H*a;if(W>w){W=w;H=W/a;}return [W,H];}
 /* center court on a tournament floor */
-function lgMark(c,Z,t,v,x,y,k){const o=Z.ob,n=LG.ct&&lgEvK(o),m=lgHas(n);if(!m)return false;const lg=n.slice(0,6)==="ev:cf:"||o.ty==="cf"&&!lgTn(n),a=m.bx[2]/m.bx[3];let [w,h]=lgFit(m,a>2.4?34:28,lg?12:o.ty==="ff"?20:17);if(o.ty!=="ff"&&!lg&&h<8&&a<4.5){h=8;w=h*a;}lgPut2(c,{name:n},x,y-(lg?2.2*k:0),w*k,h*k,Z.art==="beach"?t.c1:null);
+function lgMark(c,Z,t,v,x,y,k){const o=Z.ob,n=LG.ct&&lgEvK(o),m=lgHas(n);if(!m)return false;const lg=n.slice(0,6)==="ev:cf:"||o.ty==="cf"&&!lgTn(n),a=m.bx[2]/m.bx[3];const [w,h]=o.ty==="ff"?lgFit(m,28,20):lg?lgSize(m,15,25,12):lgSize(m,18.5,a>3?30:27,19);lgPut2(c,{name:n},x,y-(lg?2.2*k:0),w*k,h*k,Z.art==="beach"?t.c1:null);
  if(lg){const q=8.2*k,z=2.5*k,y0=y+(h/2-2.2+.9)*k,wh="f7f6f1",dk=t.c1;c.beginPath();c.moveTo(x-q,y0);c.lineTo(x+q,y0);c.lineTo(x+q*.93,y0+z/2);c.lineTo(x+q,y0+z);c.lineTo(x-q,y0+z);c.lineTo(x-q*.93,y0+z/2);c.closePath();c.fillStyle="#"+(lum(t.c2)>.75?wh:t.c2);c.fill();c.lineWidth=.32*k;c.strokeStyle="#"+dk;c.stroke();ctTxt(c,"TOURNAMENT",x,y0+z*.52,q*1.66,z*.58,"o",lum(t.c2)<.30?wh:dk);}return true;}
 /* the league's spot in the lane or on the wing */
 function lgConf(c,conf,x,y,w,on){const n=lgCf(conf),m=LG.ct&&lgHas(n);if(!m)return false;const [W,H]=lgFit(m,w*1.04,w*.80);return lgPut2(c,{name:n},x,y,W,H,on);}

@@ -1,0 +1,10 @@
+# lgev.py FILE OUT group(c|f|e|m) : tournament floors with plain boxes shaped like the files in the logo folder
+import asyncio,sys,base64,json,re
+from playwright.async_api import async_playwright
+D="/tmp/claude-0/s/262365429612/scratchpad/";F,OUT,G=sys.argv[1:4];src=open('lgsz.py').read();LA=json.loads(re.search(r"LA='(.*?)'",src).group(1));SET=src.split('SET="""')[1].split('"""')[0]
+EV={"ev:ct:Big Ten":.71,"ev:ct:Big 12":.83,"ev:ct:Pac-12":.75,"ev:ct:Ivy League":.79,"ev:ct:Missouri Valley":1.69,"ev:ct:Ohio Valley":1.59,"ev:ct:SEC":1.5,"ev:ct:NEC":.84,"ev:ct:America East":1.49,"ev:Maui Invitational":1.95,"ev:Players Era":2.5,"ev:Jimmy V Classic":1.46,"ev:NCAA":1.2,"ev:NIT":1.33,"ev:F4":1.09}
+async def main():
+    async with async_playwright() as p:
+        b=await p.chromium.launch();pg=await b.new_page(viewport={"width":1440,"height":900});pg.on("pageerror",lambda e:print("ERR",str(e.stack)[:400]));await pg.goto("file:///home/claude/fo/"+F);await pg.wait_for_timeout(1200);await pg.evaluate(SET,LA);await pg.evaluate("()=>new Promise(r=>kitFonts(r))")
+        r=await pg.evaluate("""async([EV,G])=>{lgEvs().forEach(x=>{if(!LG.m[x.k])mk(x.k,EV[x.k]||1,'#1c4a8c');});FG.g=G;const L=fgList(),COL=4,W=768,H=432,cv=document.createElement('canvas');cv.width=W*COL;cv.height=H*Math.ceil(L.length/COL);const c=cv.getContext('2d'),B=[];const p0=lgPut2;let nm='';window.lgPut2=function(c,t,x,y,w,h,on){const k=c.canvas.width/128;B.push([nm,t.name,+(w/k).toFixed(1),+(h/k).toFixed(1)]);return p0(c,t,x,y,w,h,on);};L.forEach((x,i)=>{nm=x.n;const f=ctFloor(x.v(),1024);c.drawImage(f,W*(i%COL),H*(i/COL|0),W,H);c.fillStyle='#000a';c.fillRect(W*(i%COL)+4,H*(i/COL|0)+H-26,360,22);c.fillStyle='#fff';c.font='bold 15px Arial';c.fillText(x.n,W*(i%COL)+10,H*(i/COL|0)+H-10);});return [B.filter(x=>!/cf:/.test(x[1])||x[2]>9).map(x=>x[0]+' '+x[2]+'x'+x[3]).filter((x,i,a)=>a.indexOf(x)===i).join('; '),cv.toDataURL('image/jpeg',.85)];}""",[EV,G]);print(r[0]);open(D+OUT+".jpg","wb").write(base64.b64decode(r[1].split(",")[1]));await b.close()
+asyncio.run(main())
